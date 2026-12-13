@@ -467,8 +467,8 @@ a,.trk{transition:color .2s}
 }
 @media (prefers-reduced-motion:reduce){.gm.open{animation:none}.kit figure[data-desc]:hover .pic img{transform:none}}
 
-/* gear: brand logos above the bass descriptions (logo files are black, shown white) */
-.bass .bass-brand{display:block;height:44px;width:auto;max-width:180px;margin:0 0 16px;filter:invert(1);aspect-ratio:auto;object-fit:contain}
+/* gear: brand logos above the bass descriptions */
+.bass .bass-brand{display:block;height:44px;width:auto;max-width:220px;margin:0 0 16px;aspect-ratio:auto;object-fit:contain;object-position:left center}
 .board .brand{max-width:none;margin:4px auto 12px;object-fit:contain;object-position:center}
 .board figcaption{display:flex;flex-direction:column;align-items:center}
 /* recording pricing: fixed price column so the middle column lines up */
