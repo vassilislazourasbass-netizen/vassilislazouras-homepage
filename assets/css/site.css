@@ -358,7 +358,7 @@ a,.trk{transition:color .2s}
 .rel:hover .cv img,.yt:hover img,.kit figure:hover .pic img{transform:scale(1.04)}
 .yt{overflow:hidden}
 .duo img,.release img,.bass img,.media-img{transition:filter .4s ease}
-.duo article:hover img,.release:hover img,.bass:hover img,.media-img:hover{filter:brightness(1.1)}
+.duo article:hover img,.release:hover img,.bass:hover > img,.media-img:hover{filter:brightness(1.1)}
 .li,.row{transition:background .25s}
 .li:hover,.row:hover{background:rgba(255,255,255,.025)}
 @media (prefers-reduced-motion:reduce){
