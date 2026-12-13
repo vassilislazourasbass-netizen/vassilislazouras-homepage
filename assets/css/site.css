@@ -429,3 +429,11 @@ a,.trk{transition:color .2s}
 .board .scr{position:absolute;z-index:2;border-radius:3px;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%),#060606;opacity:1;transition:opacity .35s ease;pointer-events:none}
 .board figure:hover .scr,.board figure.on .scr,.board figure:focus-visible .scr{opacity:0}
 @media (prefers-reduced-motion:reduce){.board .scr{transition:none}}
+
+/* gear: DI + amps without frames, with brand logos */
+.kit.noframe .pic{background:none;border:0;padding:0}
+.kit .brand{display:block;height:30px;width:auto;max-width:150px;object-fit:contain;object-position:left center;margin:4px 0 12px}
+/* gear hero: fade out at the bottom */
+@media (min-width:761px){.phero.wide.fadeb .ph::after{background:linear-gradient(180deg,rgba(0,0,0,0) 62%,#000 100%),linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 30%,rgba(0,0,0,0) 62%)}}
+/* gear hero: bigger, reaching further left */
+@media (min-width:761px){.phero.img.big{min-height:640px}.phero.wide.big .ph{width:92%}}
