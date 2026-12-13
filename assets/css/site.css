@@ -339,7 +339,7 @@ body.has-player footer{padding-bottom:96px}
 .ob:hover .bi-arrowdown,.ob:hover .bi-download{transform:translateY(2px)}
 .ob:hover .bi-external{transform:translate(2px,-2px)}
 .form button{display:inline-flex;align-items:center;gap:9px;transition:background .2s}
-.step-ico{width:28px;height:28px;color:var(--soft);order:-1;margin-bottom:2px}
+.step-ico{width:28px;height:28px;color:var(--acc);order:-1;margin-bottom:2px}
 .step{position:relative}
 
 .ci{display:inline-flex;align-items:center;gap:12px}
@@ -382,7 +382,7 @@ a,.trk{transition:color .2s}
 /* highlighted names (About page) */
 .hl{color:var(--acc)}
 .card-ico{width:44px;height:40px;color:var(--acc);margin-bottom:8px}
-.steps.three .step-ico{width:44px;height:40px;object-fit:contain;color:var(--soft)}
+.steps.three .step-ico{width:44px;height:40px;object-fit:contain;color:var(--acc)}
 .li-icon{display:flex;align-items:center;gap:18px}
 .li-img{width:44px;height:44px;flex:0 0 44px}
 .li.prow{align-items:center}
