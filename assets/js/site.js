@@ -1,7 +1,7 @@
 (function(){
   // fade in on scroll
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var sel='main section > h2, main section > .sub, main section > p, main section > .prose, main section > .cols2 > *, main section > .thead, .step, .li, .rel, main .row, .release, .bass, .kit figure, .quotes figure, .vid, .duo article, .card, .gal a, .about .txt, .about .ph, .kind > *, .contact > *, .bc > *';
+    var sel='main section > h2, main section > .sub, main section > p, main section > .prose, main section > .cols2 > *, main section > .thead, .step, .li, .rel, main .row, .release, .bass, .kit figure, .quotes figure, .vid, .duo article, .card, .gal a, .space figure, .about .txt, .about .ph, .kind > *, .contact > *, .bc > *';
     var all=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return !el.closest('.phero,.hero')});
     var els=all.filter(function(el){for(var p=el.parentElement;p;p=p.parentElement){if(all.indexOf(p)>-1)return false}return true});
     var io=new IntersectionObserver(function(es){
