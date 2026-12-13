@@ -378,3 +378,6 @@ a,.trk{transition:color .2s}
 .phero.wide .ph{width:76%}
 .phero.wide .ph::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 30%,rgba(0,0,0,0) 62%)}
 @media (max-width:760px){.phero.wide .ph{width:100%}.phero.wide .ph::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#000 100%)}}
+
+/* highlighted names (About page) */
+.hl{color:var(--acc)}
