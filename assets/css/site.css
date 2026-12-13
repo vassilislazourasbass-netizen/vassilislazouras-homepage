@@ -470,3 +470,6 @@ a,.trk{transition:color .2s}
 /* gear: brand logos above the bass descriptions (logo files are black, shown white) */
 .bass .bass-brand{display:block;height:44px;width:auto;max-width:180px;margin:0 0 16px;filter:invert(1);aspect-ratio:auto;object-fit:contain}
 .board .brand{height:40px;max-width:180px;margin:4px auto 12px;object-position:center}
+/* recording pricing: fixed price column so the middle column lines up */
+.li .c{flex:0 0 190px;text-align:right}
+@media (max-width:760px){.li .c{flex:0 0 auto;text-align:left}}
