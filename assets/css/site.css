@@ -373,3 +373,8 @@ a,.trk{transition:color .2s}
 /* header nav: keep on one line */
 @media (max-width:1100px){nav.main{gap:18px;letter-spacing:.06em}}
 @media (max-width:960px){nav.main{display:none}.menu-btn{display:flex;align-items:center;justify-content:center}}
+
+/* wider hero photo (Lessons page) */
+.phero.wide .ph{width:76%}
+.phero.wide .ph::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 30%,rgba(0,0,0,0) 62%)}
+@media (max-width:760px){.phero.wide .ph{width:100%}.phero.wide .ph::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#000 100%)}}
