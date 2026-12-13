@@ -441,9 +441,20 @@ a,.trk{transition:color .2s}
 .kit figure[data-desc]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kit figure[data-desc] .pic img{transition:transform .3s ease}
 .kit figure[data-desc]:hover .pic img,.kit figure[data-desc]:focus-visible .pic img{transform:scale(1.04)}
-.kit figure[data-desc]:focus-visible{outline:1px solid var(--acc);outline-offset:6px}
+.kit figure[data-desc]:focus,.kit figure[data-desc]:focus-visible{outline:none}
 .gm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:24px}
-.gm.open{display:flex;animation:pagein .25s ease-out}
+.gm.open{display:flex;animation:gmFade .3s ease-out both}
+.gm.open .gm-box{animation:gmPop .45s cubic-bezier(.2,.8,.2,1) both}
+.gm.anim .gm-pic img{animation:gmPic .55s cubic-bezier(.2,.8,.2,1) .08s both}
+.gm.anim .gm-txt>*{animation:gmTxt .5s cubic-bezier(.2,.8,.2,1) both}
+.gm.anim .gm-txt>:nth-child(1){animation-delay:.16s}
+.gm.anim .gm-txt>:nth-child(2){animation-delay:.22s}
+.gm.anim .gm-txt>:nth-child(3){animation-delay:.28s}
+.gm.anim .gm-txt>:nth-child(4){animation-delay:.36s}
+@keyframes gmFade{from{opacity:0}to{opacity:1}}
+@keyframes gmPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gmPic{from{opacity:0;transform:translateX(-28px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes gmTxt{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 .gm-box{position:relative;width:min(1100px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#141414;border:1px solid #2a2826;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:40px;padding:48px 64px}
 .gm-pic{display:flex;align-items:center;justify-content:center}
 .gm-pic img{width:100%;max-height:62vh;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.7))}
@@ -465,7 +476,7 @@ a,.trk{transition:color .2s}
   .gm-desc{font-size:15px}
   .gm-pv,.gm-nx{top:38%}
 }
-@media (prefers-reduced-motion:reduce){.gm.open{animation:none}.kit figure[data-desc]:hover .pic img{transform:none}}
+@media (prefers-reduced-motion:reduce){.gm.open,.gm.open .gm-box,.gm.anim .gm-pic img,.gm.anim .gm-txt>*{animation:none}.kit figure[data-desc]:hover .pic img{transform:none}}
 
 /* gear: brand logos above the bass descriptions */
 .bass .bass-brand{display:block;height:44px;width:auto;max-width:220px;margin:0 0 16px;aspect-ratio:auto;object-fit:contain;object-position:left center}

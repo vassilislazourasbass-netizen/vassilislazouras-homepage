@@ -76,6 +76,7 @@
       var name=[].slice.call(cap.childNodes).filter(function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim();
       gm.querySelector('.gm-name').textContent=name;gm.querySelector('.gm-type').textContent=ty?ty.textContent:'';
       gm.querySelector('.gm-desc').textContent=f.getAttribute('data-desc');
+      gm.classList.remove('anim');void gm.offsetWidth;gm.classList.add('anim');
     };
     var gLast=null,gOpen=function(i){gLast=document.activeElement;gShow(i);gm.classList.add('open');document.body.style.overflow='hidden';gm.querySelector('.gm-x').focus()};
     var gClose=function(){gm.classList.remove('open');document.body.style.overflow='';if(gLast&&gLast.focus)gLast.focus()};
