@@ -406,4 +406,4 @@ a,.trk{transition:color .2s}
 /* lessons: bigger promo video */
 @media (min-width:761px){.cols2.cols2-vid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:64px;align-items:center}}
 .cta-dbs{display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;margin-top:28px}
-.cta-dbs img{display:block;width:118px;height:auto}
+.cta-dbs img{display:block;width:88px;height:auto}
