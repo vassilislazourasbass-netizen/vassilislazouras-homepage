@@ -168,7 +168,7 @@ h3{font-family:var(--serif);font-weight:400}
 .li .c{flex:0 0 auto;font-family:var(--serif);font-size:26px}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
 .step{display:flex;flex-direction:column;gap:10px}
-.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-size:30px;color:var(--acc)}
+
 .step h3{margin:0;font-size:22px}
 .step p{margin:0;color:var(--mute);font-size:15px}
 .quotes{columns:3 300px;column-gap:40px}
@@ -341,7 +341,7 @@ body.has-player footer{padding-bottom:96px}
 .form button{display:inline-flex;align-items:center;gap:9px;transition:background .2s}
 .step-ico{width:28px;height:28px;color:var(--soft);order:-1;margin-bottom:2px}
 .step{position:relative}
-.step::before{order:-2}
+
 .ci{display:inline-flex;align-items:center;gap:12px}
 .ci .ico{color:var(--acc);width:.9em;height:.9em}
 p.ci .ico,.bc .r .ci .ico{width:15px;height:15px}
