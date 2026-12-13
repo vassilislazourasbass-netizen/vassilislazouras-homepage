@@ -431,3 +431,6 @@ a,.trk{transition:color .2s}
 .kit.noframe figcaption{text-align:center}
 .kit.noframe .brand{margin-left:auto;margin-right:auto;object-position:center}
 .kit.noframe .brand{height:46px;max-width:230px}
+/* full-width grey bands behind some sections */
+.band{background:#141414;box-shadow:0 0 0 100vmax #141414;clip-path:inset(0 -100vmax);padding-bottom:96px;margin-top:104px;padding-top:88px}
+@media (max-width:760px){.band{padding-bottom:56px;margin-top:64px;padding-top:56px}}
