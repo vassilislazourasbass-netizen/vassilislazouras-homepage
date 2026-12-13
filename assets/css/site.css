@@ -399,9 +399,11 @@ a,.trk{transition:color .2s}
 
 /* lessons: old-page "Knowledge / FOR EVERY LEVEL!" labels */
 @font-face{font-family:'KnowledgeBrush';src:url('/assets/fonts/knowledge.woff2') format('woff2'),url('/assets/fonts/knowledge.woff') format('woff');font-display:swap}
-.lvl{margin:0 0 28px;line-height:1}
+.lvl{margin:0 0 44px;line-height:1}
 .lvl-k{font-family:'KnowledgeBrush',sans-serif;font-size:clamp(40px,4.4vw,62px);color:#FFEC00;letter-spacing:.01em}
 .lvl-f{font-family:Anton,sans-serif;font-style:italic;font-size:clamp(32px,3.4vw,49px);color:#fff;letter-spacing:.01em;margin:4px 0 0 .9em}
 
 /* lessons: bigger promo video */
-@media (min-width:761px){.cols2.cols2-vid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:center}}
+@media (min-width:761px){.cols2.cols2-vid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:64px;align-items:center}}
+.cta-dbs{display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;margin-top:28px}
+.cta-dbs img{display:block;width:118px;height:auto}
