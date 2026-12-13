@@ -327,3 +327,42 @@ body.has-player footer{padding-bottom:96px}
   .li .u{display:inline;font-family:Inter,sans-serif;font-size:12px;color:var(--mute);margin-left:6px}
   a.big{font-size:20px}
 }
+
+/* ---------- icons ---------- */
+.ico{width:1em;height:1em;flex:0 0 auto;display:inline-block;vertical-align:-.14em}
+.social a{display:inline-flex;align-items:center;gap:8px;transition:color .2s,transform .2s}
+.social .ico{width:16px;height:16px}
+.social a:hover{transform:translateY(-2px)}
+.ob{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+.ob .bi,.form button .bi{width:14px;height:14px;transition:transform .25s}
+.ob:hover .bi-arrow,.form button:hover .bi-send{transform:translateX(3px)}
+.ob:hover .bi-arrowdown,.ob:hover .bi-download{transform:translateY(2px)}
+.ob:hover .bi-external{transform:translate(2px,-2px)}
+.form button{display:inline-flex;align-items:center;gap:9px;transition:background .2s}
+.step-ico{width:28px;height:28px;color:var(--soft);order:-1;margin-bottom:2px}
+.step{position:relative}
+.step::before{order:-2}
+.ci{display:inline-flex;align-items:center;gap:12px}
+.ci .ico{color:var(--acc);width:.9em;height:.9em}
+p.ci .ico,.bc .r .ci .ico{width:15px;height:15px}
+.bc .r span.ci{gap:10px}
+
+/* ---------- animations ---------- */
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+body{animation:pagein .5s ease-out both}
+a,.trk{transition:color .2s}
+.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease-out,transform .7s ease-out}
+.rv-on .rv.in{opacity:1;transform:none}
+.cv{overflow:hidden}
+.cv img,.yt img,.kit .pic img{transition:transform .5s ease}
+.rel:hover .cv img,.yt:hover img,.kit figure:hover .pic img{transform:scale(1.04)}
+.yt{overflow:hidden}
+.duo img,.release img,.bass img,.media-img{transition:filter .4s ease}
+.duo article:hover img,.release:hover img,.bass:hover img,.media-img:hover{filter:brightness(1.1)}
+.li,.row{transition:background .25s}
+.li:hover,.row:hover{background:rgba(255,255,255,.025)}
+@media (prefers-reduced-motion:reduce){
+  body{animation:none}
+  .rv-on .rv{opacity:1;transform:none;transition:none}
+  .social a:hover,.ob:hover .bi,.form button:hover .bi,.rel:hover .cv img,.yt:hover img,.kit figure:hover .pic img,.gal a:hover img{transform:none}
+}

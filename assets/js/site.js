@@ -1,4 +1,22 @@
 (function(){
+  // fade in on scroll
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var sel='main section > h2, main section > .sub, main section > p, main section > .prose, main section > .cols2 > *, main section > .thead, .step, .li, .rel, main .row, .release, .bass, .kit figure, .quotes figure, .vid, .duo article, .card, .gal a, .about .txt, .about .ph, .kind > *, .contact > *, .bc > *';
+    var all=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return !el.closest('.phero,.hero')});
+    var els=all.filter(function(el){for(var p=el.parentElement;p;p=p.parentElement){if(all.indexOf(p)>-1)return false}return true});
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target,sib=[].slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('rv')}),i=sib.indexOf(el);
+        el.style.transitionDelay=Math.min(i%6,5)*70+'ms';
+        el.classList.add('in');io.unobserve(el);
+        setTimeout(function(){el.style.transitionDelay=''},1200);
+      });
+    },{rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){el.classList.add('rv');io.observe(el)});
+    document.documentElement.classList.add('rv-on');
+  }
+
   // phone menu
   var m=document.getElementById('menu'),b=document.querySelector('.menu-btn');
   if(m&&b){
