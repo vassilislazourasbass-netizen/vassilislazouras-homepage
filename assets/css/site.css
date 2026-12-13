@@ -397,3 +397,5 @@ a,.trk{transition:color .2s}
 .space figure:hover img{transform:scale(1.03)}
 @media (max-width:760px){.space{grid-template-columns:1fr;gap:6px}}
 @media (prefers-reduced-motion:reduce){.space figure:hover img{transform:none}}
+.nw{white-space:nowrap}
+.rec.rec-tr{margin-right:0;margin-left:.14em;vertical-align:.5em}
