@@ -396,3 +396,9 @@ a,.trk{transition:color .2s}
 .clef{display:inline-block;width:.78em;height:.8em;margin-right:.22em;vertical-align:-.08em}
 .book-c .book-h{text-align:center;margin-bottom:32px}
 .book-c .form{margin:0 auto}
+
+/* lessons: old-page "Knowledge / FOR EVERY LEVEL!" labels */
+@font-face{font-family:'KnowledgeBrush';src:url('/assets/fonts/knowledge.woff2') format('woff2'),url('/assets/fonts/knowledge.woff') format('woff');font-display:swap}
+.lvl{margin:0 0 28px;line-height:1}
+.lvl-k{font-family:'KnowledgeBrush',sans-serif;font-size:clamp(40px,4.4vw,62px);color:#FFEC00;letter-spacing:.01em}
+.lvl-f{font-family:Anton,sans-serif;font-style:italic;font-size:clamp(32px,3.4vw,49px);color:#fff;letter-spacing:.01em;margin:4px 0 0 .9em}
