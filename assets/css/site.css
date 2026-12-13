@@ -485,3 +485,7 @@ a,.trk{transition:color .2s}
 /* recording pricing: fixed price column so the middle column lines up */
 .li .c{flex:0 0 190px;text-align:right}
 @media (max-width:760px){.li .c{flex:0 0 auto;text-align:left}}
+/* recording pricing: coral prices */
+.pr-c .li .c{color:var(--acc)}
+.pr-c .li .c .small{color:var(--mute)}
+.pr-c .li:hover .a{color:var(--acc);transition:color .2s}
