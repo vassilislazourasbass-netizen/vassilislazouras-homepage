@@ -404,4 +404,4 @@ a,.trk{transition:color .2s}
 .lvl-f{font-family:Anton,sans-serif;font-style:italic;font-size:clamp(32px,3.4vw,49px);color:#fff;letter-spacing:.01em;margin:4px 0 0 .9em}
 
 /* lessons: bigger promo video */
-@media (min-width:761px){.cols2.cols2-vid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}}
+@media (min-width:761px){.cols2.cols2-vid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:center}}
