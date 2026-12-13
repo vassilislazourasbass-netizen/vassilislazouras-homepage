@@ -407,17 +407,12 @@ a,.trk{transition:color .2s}
 @media (min-width:761px){.cols2.cols2-vid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:64px;align-items:center}}
 .cta-dbs{display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;margin-top:28px}
 .cta-dbs img{display:block;width:88px;height:auto}
-/* gear: pedals floating on black, with LEDs */
+/* gear: pedals floating on black */
 .board .kit{gap:34px 34px}
 .board .pic{position:relative;background:none;border:0;overflow:visible;padding:10px 14px 6px}
 .board .pic img{position:relative;z-index:1;filter:drop-shadow(0 14px 16px rgba(0,0,0,.8)) drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 .board figcaption{font-size:16px;text-align:center}
-.board .led{position:absolute;z-index:2;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff2f2 0%,#ff5a5a 35%,#e02020 75%,#b01010 100%);box-shadow:0 0 .35em .08em rgba(255,60,60,.9),0 0 1.1em .35em rgba(255,60,60,.4);opacity:0;transition:opacity .15s;pointer-events:none}
-.board figure{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.board figure:hover .led,.board figure.on .led,.board figure:focus-visible .led{opacity:1}
-.board figure:focus-visible{outline:none}
 @media (max-width:760px){.board .kit{gap:26px 20px}.board figcaption{font-size:15px}}
-@media (prefers-reduced-motion:reduce){.board .led{transition:none}}
 
 /* media: featured first video */
 .vid.feat{grid-column:1/-1}
@@ -425,10 +420,6 @@ a,.trk{transition:color .2s}
 .yt .pl svg{width:20px;height:20px}
 .vid.feat .yt .pl{width:84px;height:84px}
 .vid.feat .yt .pl svg{width:28px;height:28px}
-/* HX Stomp screen: off until hovered or tapped */
-.board .scr{position:absolute;z-index:2;border-radius:3px;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%),#060606;opacity:1;transition:opacity .35s ease;pointer-events:none}
-.board figure:hover .scr,.board figure.on .scr,.board figure:focus-visible .scr{opacity:0}
-@media (prefers-reduced-motion:reduce){.board .scr{transition:none}}
 
 /* gear: DI + amps without frames, with brand logos */
 .kit.noframe .pic{background:none;border:0;padding:0}

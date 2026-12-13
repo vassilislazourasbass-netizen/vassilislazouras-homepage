@@ -62,30 +62,6 @@
     },{once:true});
   });
 
-  // gear pedals: a small LED on each pedal's own status light (data-led = its spot in the image); tap or hover to light it
-  document.querySelectorAll('.board').forEach(function(board){
-    var figs=[].slice.call(board.querySelectorAll('figure'));
-    figs.forEach(function(f){
-      var img=f.querySelector('.pic img');
-      if(img.hasAttribute('data-led')){var led=document.createElement('span');led.className='led';f.querySelector('.pic').appendChild(led)}
-      if(img.hasAttribute('data-screen')){var sc=document.createElement('span');sc.className='scr';f.querySelector('.pic').appendChild(sc)}
-      f.setAttribute('tabindex','0');
-      f.addEventListener('click',function(){f.classList.toggle('on')});
-      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('on')}});
-    });
-    var place=function(){
-      figs.forEach(function(f){
-        var img=f.querySelector('.pic img'),pic=f.querySelector('.pic'),led=pic.querySelector('.led'),scr=pic.querySelector('.scr');if(!led&&!scr)return;
-        var r=img.getBoundingClientRect(),pr=pic.getBoundingClientRect(),nw=img.naturalWidth||1,nh=img.naturalHeight||1,sc=Math.min(r.width/nw,r.height/nh),w=nw*sc,h=nh*sc,ox=r.left-pr.left+(r.width-w)/2,oy=r.top-pr.top+(r.height-h)/2;
-        if(led){var k=img.getAttribute('data-led').split(' ').map(Number),z=Math.max(3,w*(k[2]||.012));led.style.left=(ox+w*k[0])+'px';led.style.top=(oy+h*k[1])+'px';led.style.width=led.style.height=led.style.fontSize=z+'px';led.style.marginLeft=led.style.marginTop=(-z/2)+'px'}
-        if(scr){var q=img.getAttribute('data-screen').split(' ').map(Number);scr.style.left=(ox+w*q[0])+'px';scr.style.top=(oy+h*q[1])+'px';scr.style.width=(w*(q[2]-q[0]))+'px';scr.style.height=(h*(q[3]-q[1]))+'px'}
-      });
-    };
-    var t;var later=function(){clearTimeout(t);t=setTimeout(place,60)};
-    figs.forEach(function(f){var im=f.querySelector('img');if(!im.complete)im.addEventListener('load',later)});
-    window.addEventListener('resize',later);window.addEventListener('load',place);place();
-  });
-
   // gallery lightbox
   var gal=[].slice.call(document.querySelectorAll('.gal a'));
   if(gal.length){
