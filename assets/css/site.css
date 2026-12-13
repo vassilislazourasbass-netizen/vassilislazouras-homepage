@@ -393,7 +393,7 @@ a,.trk{transition:color .2s}
 @media (prefers-reduced-motion:reduce){.rec{animation:none}}
 .nw{white-space:nowrap}
 .rec.rec-tr{margin-right:0;margin-left:.14em;vertical-align:.5em}
-.clef{display:inline-block;width:.78em;height:.8em;margin-right:.22em;vertical-align:-.08em}
+.clef{display:inline-block;width:.78em;height:.8em;margin-right:.06em;vertical-align:-.08em}
 .book-c .book-h{text-align:center;margin-bottom:32px}
 .book-c .form{margin:0 auto}
 
