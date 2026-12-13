@@ -386,3 +386,8 @@ a,.trk{transition:color .2s}
 .li-icon{display:flex;align-items:center;gap:18px}
 .li-img{width:44px;height:44px;flex:0 0 44px}
 .li.prow{align-items:center}
+
+/* recording dot (Recording page title) */
+.rec{display:inline-block;width:.26em;height:.26em;border-radius:50%;background:var(--acc);margin-right:.32em;vertical-align:.18em;box-shadow:0 0 0 0 rgba(253,98,98,.6);animation:rec 1.6s ease-in-out infinite}
+@keyframes rec{0%{opacity:1;box-shadow:0 0 0 0 rgba(253,98,98,.55)}50%{opacity:.35;box-shadow:0 0 0 .22em rgba(253,98,98,0)}100%{opacity:1;box-shadow:0 0 0 0 rgba(253,98,98,0)}}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
