@@ -438,3 +438,5 @@ a,.trk{transition:color .2s}
 .band.cream h2,.band.cream figcaption{color:#1c1a17}
 .band.cream figcaption span{color:#6b655c}
 .band+.band{margin-top:0}
+/* recording hero: lighter fade so more of the photo's left side shows */
+@media (min-width:761px){.phero.showleft .ph::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 12%,rgba(0,0,0,0) 32%)}}
