@@ -239,7 +239,7 @@ legend{font-size:13px;color:var(--mute);margin-bottom:8px}
 body.has-player footer{padding-bottom:96px}
 
 /* media */
-.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
 .vid{display:flex;flex-direction:column;gap:12px}
 .yt{position:relative;aspect-ratio:16/9;background:#111;cursor:pointer;border:0;padding:0;width:100%;display:block}
 .yt img{width:100%;height:100%;object-fit:cover}
@@ -418,3 +418,10 @@ a,.trk{transition:color .2s}
 .board figure:focus-visible{outline:none}
 @media (max-width:760px){.board .kit{gap:26px 20px}.board figcaption{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.board .led{transition:none}}
+
+/* media: featured first video */
+.vid.feat{grid-column:1/-1}
+.vid.feat h3{font-size:24px}
+.yt .pl svg{width:20px;height:20px}
+.vid.feat .yt .pl{width:84px;height:84px}
+.vid.feat .yt .pl svg{width:28px;height:28px}
