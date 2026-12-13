@@ -489,8 +489,6 @@ a,.trk{transition:color .2s}
 .pr-c .li .c{color:var(--acc)}
 .pr-c .li .c .small{color:var(--mute)}
 .pr-c .li:hover .a{color:var(--acc);transition:color .2s}
-/* decorative quote mark, top right of testimonials */
-.quote-deco{position:relative}
-.quote-deco::after{content:"";position:absolute;top:96px;right:40px;width:96px;height:72px;background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 32 24"%3E%3Cpath fill="%232FB3A6" d="M0%2C4v12h8c0%2C4.41-3.586%2C8-8%2C8v4c6.617%2C0%2C12-5.383%2C12-12V4H0z"/%3E%3Cpath fill="%232FB3A6" d="M20%2C4v12h8c0%2C4.41-3.586%2C8-8%2C8v4c6.617%2C0%2C12-5.383%2C12-12V4H20z"/%3E%3C/svg%3E') center/contain no-repeat;pointer-events:none}
-.quote-deco>*{position:relative;z-index:1}
-@media (max-width:760px){.quote-deco::after{top:60px;right:20px;width:56px;height:42px}}
+
+/* teal quote mark at the top right of testimonial headings */
+.qmark{display:inline-block;width:.62em;height:.47em;margin-left:.16em;vertical-align:.55em;background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 32 24"%3E%3Cpath fill="%232FB3A6" d="M0%2C4v12h8c0%2C4.41-3.586%2C8-8%2C8v4c6.617%2C0%2C12-5.383%2C12-12V4H0z"/%3E%3Cpath fill="%232FB3A6" d="M20%2C4v12h8c0%2C4.41-3.586%2C8-8%2C8v4c6.617%2C0%2C12-5.383%2C12-12V4H20z"/%3E%3C/svg%3E') center/contain no-repeat}
