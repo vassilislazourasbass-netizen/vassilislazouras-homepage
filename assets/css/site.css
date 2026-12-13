@@ -182,6 +182,8 @@ h3{font-family:var(--serif);font-weight:400}
 .li .p{flex:0 0 120px;text-align:right}
 .li .u{display:none}
 a.big{font-family:var(--serif);font-size:26px;overflow-wrap:anywhere}
+.row .ob{flex:0 0 auto;white-space:nowrap}
+.row .cov{flex:0 0 56px;width:56px;height:56px;object-fit:cover}
 /* forms */
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-width:760px}
 .form .full{grid-column:1/-1}
@@ -315,6 +317,7 @@ body.has-player footer{padding-bottom:96px}
   .kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .kit.wide,.kit.tri{grid-template-columns:1fr}
   .li .a{font-size:19px}
+  .row .cov{flex-basis:48px;width:48px;height:48px}
   .card{padding:22px}
   .steps.three,.cols4{grid-template-columns:1fr}
   .phead{display:none}
