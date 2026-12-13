@@ -62,23 +62,22 @@
     },{once:true});
   });
 
-  // gear pedals: an LED on each pedal, tap (or hover) to light it
+  // gear pedals: a small LED on each pedal's own status light (data-led = its spot in the image); tap or hover to light it
   document.querySelectorAll('.board').forEach(function(board){
     var figs=[].slice.call(board.querySelectorAll('figure'));
     figs.forEach(function(f){
-      var pic=f.querySelector('.pic'),led=document.createElement('span');led.className='led';pic.appendChild(led);
+      var img=f.querySelector('.pic img');
+      if(img.hasAttribute('data-led')){var led=document.createElement('span');led.className='led';f.querySelector('.pic').appendChild(led)}
       f.setAttribute('tabindex','0');
       f.addEventListener('click',function(){f.classList.toggle('on')});
       f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('on')}});
     });
-    // place each LED on the visible pedal inside its object-fit:contain image (data-box = visible edges)
     var place=function(){
       figs.forEach(function(f){
-        var img=f.querySelector('.pic img'),pic=f.querySelector('.pic'),led=pic.querySelector('.led');
+        var img=f.querySelector('.pic img'),pic=f.querySelector('.pic'),led=pic.querySelector('.led');if(!led)return;
         var r=img.getBoundingClientRect(),pr=pic.getBoundingClientRect(),nw=img.naturalWidth||1,nh=img.naturalHeight||1,sc=Math.min(r.width/nw,r.height/nh),w=nw*sc,h=nh*sc;
-        var k=(img.getAttribute('data-box')||'0 0 1 1').split(' ').map(Number);
-        var x=r.left-pr.left+(r.width-w)/2+w*k[0],y=r.top-pr.top+(r.height-h)/2+h*k[1],vw=w*(k[2]-k[0]),vh=h*(k[3]-k[1]);
-        led.style.left=(x+vw/2)+'px';led.style.top=(y+Math.max(6,vh*.05))+'px';
+        var k=img.getAttribute('data-led').split(' ').map(Number);
+        led.style.left=(r.left-pr.left+(r.width-w)/2+w*k[0])+'px';led.style.top=(r.top-pr.top+(r.height-h)/2+h*k[1])+'px';
       });
     };
     var t;var later=function(){clearTimeout(t);t=setTimeout(place,60)};
