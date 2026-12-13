@@ -391,12 +391,10 @@ a,.trk{transition:color .2s}
 .rec{display:inline-block;width:.26em;height:.26em;border-radius:50%;background:var(--acc);margin-right:.32em;vertical-align:.18em;box-shadow:0 0 0 0 rgba(253,98,98,.6);animation:rec 1.6s ease-in-out infinite}
 @keyframes rec{0%{opacity:1;box-shadow:0 0 0 0 rgba(253,98,98,.55)}50%{opacity:.35;box-shadow:0 0 0 .22em rgba(253,98,98,0)}100%{opacity:1;box-shadow:0 0 0 0 rgba(253,98,98,0)}}
 @media (prefers-reduced-motion:reduce){.rec{animation:none}}
-.space{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.space figure{margin:0;overflow:hidden;background:#111}
-.space img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
-.space figure:hover img{transform:scale(1.03)}
-@media (max-width:760px){.space{grid-template-columns:1fr;gap:6px}}
-@media (prefers-reduced-motion:reduce){.space figure:hover img{transform:none}}
 .nw{white-space:nowrap}
 .rec.rec-tr{margin-right:0;margin-left:.14em;vertical-align:.5em}
 .clef{display:inline-block;width:.78em;height:.8em;margin-right:.22em;vertical-align:-.08em}
+/* lessons: feature boxes over the desk photo */
+.feat-bg{position:relative;margin-top:104px;padding:96px 0;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 18%,rgba(0,0,0,.55) 82%,#000 100%),url(/assets/img/space-desk-close.jpg) center/cover no-repeat}
+.feat-bg .card{background:rgba(8,8,8,.62);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:760px){.feat-bg{margin-top:64px;padding:56px 0}}
