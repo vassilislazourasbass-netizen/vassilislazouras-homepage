@@ -62,6 +62,35 @@
     },{once:true});
   });
 
+  // gear: click a pedal / DI / amp to see a large photo with its description
+  var gearFigs=[].slice.call(document.querySelectorAll('.kit figure[data-desc]'));
+  if(gearFigs.length){
+    var gm=document.createElement('div');gm.className='gm';gm.setAttribute('role','dialog');gm.setAttribute('aria-modal','true');gm.setAttribute('aria-label','Gear details');
+    gm.innerHTML='<div class="gm-box"><div class="gm-pic"><img alt=""></div><div class="gm-txt"><div class="kicker gm-type"></div><img class="gm-brand" alt=""><h3 class="gm-name"></h3><p class="gm-desc"></p></div><button class="gm-x" aria-label="Close">×</button><button class="gm-pv" aria-label="Previous">‹</button><button class="gm-nx" aria-label="Next">›</button></div>';
+    document.body.appendChild(gm);
+    var gi=0,gImg=gm.querySelector('.gm-pic img'),gBrand=gm.querySelector('.gm-brand');
+    var gShow=function(i){
+      gi=(i+gearFigs.length)%gearFigs.length;var f=gearFigs[gi],im=f.querySelector('.pic img'),cap=f.querySelector('figcaption'),br=cap.querySelector('.brand'),ty=cap.querySelector('span');
+      gImg.src=im.src;gImg.alt=im.alt;
+      if(br){gBrand.src=br.src;gBrand.alt=br.alt;gBrand.hidden=false}else{gBrand.hidden=true;gBrand.removeAttribute('src')}
+      var name=[].slice.call(cap.childNodes).filter(function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim();
+      gm.querySelector('.gm-name').textContent=name;gm.querySelector('.gm-type').textContent=ty?ty.textContent:'';
+      gm.querySelector('.gm-desc').textContent=f.getAttribute('data-desc');
+    };
+    var gLast=null,gOpen=function(i){gLast=document.activeElement;gShow(i);gm.classList.add('open');document.body.style.overflow='hidden';gm.querySelector('.gm-x').focus()};
+    var gClose=function(){gm.classList.remove('open');document.body.style.overflow='';if(gLast&&gLast.focus)gLast.focus()};
+    gearFigs.forEach(function(f,i){
+      f.setAttribute('tabindex','0');f.setAttribute('role','button');
+      f.addEventListener('click',function(){gOpen(i)});
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();gOpen(i)}});
+    });
+    gm.querySelector('.gm-x').onclick=gClose;
+    gm.querySelector('.gm-pv').onclick=function(){gShow(gi-1)};
+    gm.querySelector('.gm-nx').onclick=function(){gShow(gi+1)};
+    gm.addEventListener('click',function(e){if(e.target===gm)gClose()});
+    document.addEventListener('keydown',function(e){if(!gm.classList.contains('open'))return;if(e.key==='Escape')gClose();if(e.key==='ArrowLeft')gShow(gi-1);if(e.key==='ArrowRight')gShow(gi+1)});
+  }
+
   // gallery lightbox
   var gal=[].slice.call(document.querySelectorAll('.gal a'));
   if(gal.length){

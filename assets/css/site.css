@@ -437,3 +437,32 @@ a,.trk{transition:color .2s}
 .band+.band{margin-top:0}
 /* recording hero: lighter fade so more of the photo's left side shows */
 @media (min-width:761px){.phero.showleft .ph::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 12%,rgba(0,0,0,0) 32%)}}
+/* gear: details pop-up */
+.kit figure[data-desc]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kit figure[data-desc] .pic img{transition:transform .3s ease}
+.kit figure[data-desc]:hover .pic img,.kit figure[data-desc]:focus-visible .pic img{transform:scale(1.04)}
+.kit figure[data-desc]:focus-visible{outline:1px solid var(--acc);outline-offset:6px}
+.gm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:24px}
+.gm.open{display:flex;animation:pagein .25s ease-out}
+.gm-box{position:relative;width:min(1100px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#141414;border:1px solid #2a2826;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:40px;padding:48px 64px}
+.gm-pic{display:flex;align-items:center;justify-content:center}
+.gm-pic img{width:100%;max-height:62vh;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.7))}
+.gm-txt{display:flex;flex-direction:column;gap:12px}
+.gm-brand{height:40px;width:auto;max-width:200px;object-fit:contain;object-position:left center}
+.gm-brand[hidden]{display:none}
+.gm-name{font-size:34px;line-height:1.1;margin:0}
+.gm-desc{margin:4px 0 0;color:var(--soft);font-size:16px;line-height:1.65}
+.gm button{position:absolute;background:none;border:0;color:var(--fg);cursor:pointer;width:48px;height:48px;font-size:32px;line-height:1}
+.gm button:hover{color:var(--acc)}
+.gm-x{top:6px;right:6px}
+.gm-pv{left:6px;top:50%;transform:translateY(-50%)}
+.gm-nx{right:6px;top:50%;transform:translateY(-50%)}
+@media (max-width:760px){
+  .gm{padding:12px}
+  .gm-box{grid-template-columns:1fr;gap:20px;padding:52px 40px 32px;max-height:calc(100vh - 24px)}
+  .gm-pic img{max-height:38vh}
+  .gm-name{font-size:26px}
+  .gm-desc{font-size:15px}
+  .gm-pv,.gm-nx{top:38%}
+}
+@media (prefers-reduced-motion:reduce){.gm.open{animation:none}.kit figure[data-desc]:hover .pic img{transform:none}}
