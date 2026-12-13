@@ -409,3 +409,5 @@ a,.trk{transition:color .2s}
   .feat-bg::before,.feat-bg::after{width:100%;height:300px}
   .feat-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#000 100%)}
 }
+.book-c .book-h{text-align:center;margin-bottom:32px}
+.book-c .form{margin:0 auto}
