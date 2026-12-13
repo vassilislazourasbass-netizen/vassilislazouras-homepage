@@ -72,7 +72,7 @@
     var gShow=function(i){
       gi=(i+gearFigs.length)%gearFigs.length;var f=gearFigs[gi],im=f.querySelector('.pic img'),cap=f.querySelector('figcaption'),br=cap.querySelector('.brand'),ty=cap.querySelector('span');
       gImg.src=im.src;gImg.alt=im.alt;
-      if(br){gBrand.src=br.src;gBrand.alt=br.alt;gBrand.hidden=false}else{gBrand.hidden=true;gBrand.removeAttribute('src')}
+      if(br){gBrand.src=br.src;gBrand.alt=br.alt;gBrand.hidden=false;var bw=parseFloat(br.style.width),bh=parseFloat(br.style.height);if(bw&&bh){gBrand.style.width=(bw*1.3)+'px';gBrand.style.height=(bh*1.3)+'px'}else{gBrand.style.width=gBrand.style.height=''}}else{gBrand.hidden=true;gBrand.removeAttribute('src')}
       var name=[].slice.call(cap.childNodes).filter(function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim();
       gm.querySelector('.gm-name').textContent=name;gm.querySelector('.gm-type').textContent=ty?ty.textContent:'';
       gm.querySelector('.gm-desc').textContent=f.getAttribute('data-desc');
