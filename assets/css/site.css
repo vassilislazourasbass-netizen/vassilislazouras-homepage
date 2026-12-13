@@ -397,7 +397,7 @@ a,.trk{transition:color .2s}
 /* lessons: feature boxes over the desk photo (photo on the left, fading right, like the page heroes mirrored) */
 .feat-bg{position:relative;margin-top:104px;padding:96px 0;overflow:hidden}
 .feat-bg::before,.feat-bg::after{content:"";position:absolute;top:0;left:0;width:58%;height:100%}
-.feat-bg::before{background:url(/assets/img/space-desk-close.jpg) center/cover no-repeat}
+.feat-bg::before{background:url(/assets/img/space-desk-close.jpg) center/cover no-repeat;filter:saturate(.5) brightness(.85) contrast(.95)}
 .feat-bg::after{background:linear-gradient(270deg,#000 0%,rgba(0,0,0,.7) 24%,rgba(0,0,0,0) 60%)}
 .feat-bg>.wrap{position:relative;z-index:1}
 .feat-bg .card{background:none;border:0;padding:0;text-shadow:0 1px 12px rgba(0,0,0,.6)}
