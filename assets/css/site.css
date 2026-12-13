@@ -466,3 +466,6 @@ a,.trk{transition:color .2s}
   .gm-pv,.gm-nx{top:38%}
 }
 @media (prefers-reduced-motion:reduce){.gm.open{animation:none}.kit figure[data-desc]:hover .pic img{transform:none}}
+
+/* gear: brand logos above the bass descriptions (logo files are black, shown white) */
+.bass .bass-brand{display:block;height:44px;width:auto;max-width:180px;margin:0 0 16px;filter:invert(1);aspect-ratio:auto;object-fit:contain}
