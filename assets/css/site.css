@@ -428,3 +428,5 @@ a,.trk{transition:color .2s}
 @media (min-width:761px){.phero.wide.fadeb .ph::after{background:linear-gradient(180deg,rgba(0,0,0,0) 62%,#000 100%),linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 30%,rgba(0,0,0,0) 62%)}}
 /* gear hero: bigger, reaching further left */
 @media (min-width:761px){.phero.img.big{min-height:640px}.phero.wide.big .ph{width:92%}}
+.kit.noframe figcaption{text-align:center}
+.kit.noframe .brand{margin-left:auto;margin-right:auto;object-position:center}
