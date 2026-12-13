@@ -397,8 +397,8 @@ a,.trk{transition:color .2s}
 /* lessons: feature boxes over the desk photo (photo on the left, fading right, like the page heroes mirrored) */
 .feat-bg{position:relative;margin-top:104px;padding:96px 0;overflow:hidden}
 .feat-bg::before,.feat-bg::after{content:"";position:absolute;top:0;left:0;width:58%;height:100%}
-.feat-bg::before{background:url(/assets/img/space-desk-close.jpg) center/cover no-repeat;filter:saturate(.5) brightness(.85) contrast(.95)}
-.feat-bg::after{background:linear-gradient(270deg,#000 0%,rgba(0,0,0,.7) 24%,rgba(0,0,0,0) 60%)}
+.feat-bg::before{background:url(/assets/img/space-desk-close.jpg) center/cover no-repeat}
+.feat-bg::after{background:linear-gradient(270deg,#000 0%,rgba(0,0,0,.7) 24%,rgba(0,0,0,0) 60%),linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4))}
 .feat-bg>.wrap{position:relative;z-index:1}
 .feat-bg .card{background:none;border:0;padding:0;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .feat-bg .cols4{gap:40px 48px;grid-template-columns:repeat(2,minmax(0,1fr));width:50%;margin-left:auto}
@@ -407,7 +407,7 @@ a,.trk{transition:color .2s}
 @media (max-width:760px){
   .feat-bg{margin-top:64px;padding:220px 0 0}
   .feat-bg::before,.feat-bg::after{width:100%;height:300px}
-  .feat-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#000 100%)}
+  .feat-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#000 100%),linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4))}
 }
 .book-c .book-h{text-align:center;margin-bottom:32px}
 .book-c .form{margin:0 auto}
