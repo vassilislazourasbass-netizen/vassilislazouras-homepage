@@ -425,3 +425,7 @@ a,.trk{transition:color .2s}
 .yt .pl svg{width:20px;height:20px}
 .vid.feat .yt .pl{width:84px;height:84px}
 .vid.feat .yt .pl svg{width:28px;height:28px}
+/* HX Stomp screen: off until hovered or tapped */
+.board .scr{position:absolute;z-index:2;border-radius:3px;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%),#060606;opacity:1;transition:opacity .35s ease;pointer-events:none}
+.board figure:hover .scr,.board figure.on .scr,.board figure:focus-visible .scr{opacity:0}
+@media (prefers-reduced-motion:reduce){.board .scr{transition:none}}
