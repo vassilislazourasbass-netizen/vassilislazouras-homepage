@@ -398,11 +398,12 @@ a,.trk{transition:color .2s}
 .feat-bg{position:relative;margin-top:104px;padding:96px 0;overflow:hidden}
 .feat-bg::before,.feat-bg::after{content:"";position:absolute;top:0;left:0;width:58%;height:100%}
 .feat-bg::before{background:url(/assets/img/space-desk-close.jpg) center/cover no-repeat}
-.feat-bg::after{background:linear-gradient(270deg,#000 0%,rgba(0,0,0,.7) 24%,rgba(0,0,0,0) 60%),linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5))}
+.feat-bg::after{background:linear-gradient(270deg,#000 0%,rgba(0,0,0,.7) 24%,rgba(0,0,0,0) 60%)}
 .feat-bg>.wrap{position:relative;z-index:1}
 .feat-bg .card{background:none;border:0;padding:0;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-.feat-bg .cols4{gap:40px 48px}
-@media (max-width:760px){.feat-bg .cols4{gap:36px}}
+.feat-bg .cols4{gap:40px 48px;grid-template-columns:repeat(2,minmax(0,1fr));width:50%;margin-left:auto}
+@media (max-width:1000px){.feat-bg .cols4{width:56%;gap:36px 32px}}
+@media (max-width:760px){.feat-bg .cols4{gap:36px;grid-template-columns:1fr;width:auto;margin-left:0}}
 @media (max-width:760px){
   .feat-bg{margin-top:64px;padding:220px 0 0}
   .feat-bg::before,.feat-bg::after{width:100%;height:300px}
