@@ -489,3 +489,8 @@ a,.trk{transition:color .2s}
 .pr-c .li .c{color:var(--acc)}
 .pr-c .li .c .small{color:var(--mute)}
 .pr-c .li:hover .a{color:var(--acc);transition:color .2s}
+/* decorative quote mark, top right of testimonials */
+.quote-deco{position:relative}
+.quote-deco::after{content:"\201D";position:absolute;top:6px;right:40px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:440px;line-height:1;color:var(--acc);opacity:.85;pointer-events:none}
+.quote-deco>*{position:relative;z-index:1}
+@media (max-width:760px){.quote-deco::after{font-size:230px;top:0;right:36px}}
