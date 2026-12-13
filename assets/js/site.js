@@ -62,6 +62,43 @@
     },{once:true});
   });
 
+  // gear pedalboard: LEDs on each pedal, patch cables between neighbours, tap to light
+  document.querySelectorAll('.board').forEach(function(board){
+    var figs=[].slice.call(board.querySelectorAll('figure'));
+    var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('class','cables');svg.setAttribute('aria-hidden','true');board.insertBefore(svg,board.firstChild);
+    figs.forEach(function(f){
+      var pic=f.querySelector('.pic'),led=document.createElement('span');led.className='led';pic.appendChild(led);
+      f.setAttribute('tabindex','0');
+      f.addEventListener('click',function(){f.classList.toggle('on')});
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('on')}});
+    });
+    // the visible pedal inside an object-fit:contain image, relative to the board
+    var shape=function(img){
+      var r=img.getBoundingClientRect(),b=board.getBoundingClientRect(),nw=img.naturalWidth||1,nh=img.naturalHeight||1,s=Math.min(r.width/nw,r.height/nh),w=nw*s,h=nh*s;
+      var x=r.left-b.left+(r.width-w)/2,y=r.top-b.top+(r.height-h)/2,k=(img.getAttribute('data-box')||'0 0 1 1').split(' ').map(Number);return {x:x+w*k[0],y:y+h*k[1],w:w*(k[2]-k[0]),h:h*(k[3]-k[1])};
+    };
+    var draw=function(){
+      var bb=board.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+bb.width+' '+bb.height);
+      var out='',shapes=figs.map(function(f){return shape(f.querySelector('.pic img'))});
+      figs.forEach(function(f,i){
+        var p=shapes[i],pic=f.querySelector('.pic'),pr=pic.getBoundingClientRect(),led=pic.querySelector('.led');
+        led.style.left=(p.x+p.w/2-(pr.left-bb.left))+'px';led.style.top=(p.y-(pr.top-bb.top)+Math.max(6,p.h*.05))+'px';
+        var q=shapes[i+1];if(!q)return;
+        if(Math.abs(figs[i+1].offsetTop-f.offsetTop)>4)return; // only within a row
+        var x1=p.x+p.w-3,y1=p.y+p.h*.42,x2=q.x+3,y2=q.y+q.h*.42,sag=Math.max(22,(x2-x1)*.45);
+        var d='M'+x1+' '+y1+' C'+(x1+18)+' '+(y1+sag)+' '+(x2-18)+' '+(y2+sag)+' '+x2+' '+y2;
+        out+='<path class="c" d="'+d+'"/><path class="ch" d="'+d+'"/>';
+        out+='<rect class="plug" x="'+(x1-2)+'" y="'+(y1-3.5)+'" width="9" height="7" rx="1.5"/><rect class="plug" x="'+(x2-7)+'" y="'+(y2-3.5)+'" width="9" height="7" rx="1.5"/>';
+      });
+      svg.innerHTML=out;
+    };
+    var t;var later=function(){clearTimeout(t);t=setTimeout(draw,60)};
+    figs.forEach(function(f){var im=f.querySelector('img');if(!im.complete)im.addEventListener('load',later)});
+    window.addEventListener('resize',later);window.addEventListener('load',draw);draw();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  });
+
   // gallery lightbox
   var gal=[].slice.call(document.querySelectorAll('.gal a'));
   if(gal.length){
