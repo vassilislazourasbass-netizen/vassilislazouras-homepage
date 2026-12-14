@@ -801,3 +801,9 @@ body.pg-links{min-height:100vh;background:linear-gradient(180deg,#5F5454 0%,#4F4
 .pg-links .lk:hover{background:rgba(244,241,236,.08);border-color:var(--fg);color:var(--fg)}
 .pg-links .lk-mail small{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#CFCAC2}
 .pg-links .lk-mi{width:14px;height:14px;flex:0 0 14px}
+
+/* gear: a centred pair of pedals (preamps above the amp and cab) */
+.kit.pedals.pair{display:flex;flex-wrap:wrap;justify-content:center}
+.kit.pedals.pair>figure{flex:0 0 calc((100% - 102px)/4)}
+@media (max-width:1100px){.kit.pedals.pair>figure{flex-basis:calc((100% - 68px)/3)}}
+@media (max-width:760px){.kit.pedals.pair>figure{flex-basis:calc((100% - 20px)/2)}}
