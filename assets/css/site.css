@@ -750,3 +750,13 @@ body.pg-light{--bg:#F4F1EC;--fg:#1A1816;--soft:#45413C;--mute:#6E6962;--line:#DD
 .pg-light footer,.pg-light footer a{color:var(--mute)}
 .pg-light .phero{padding-bottom:8px}
 .pg-light .bk-light{padding-top:24px}
+/* booking: keep Back/Next in the same place on every step (computer/tablet) */
+@media (min-width:761px){
+  .bk-main{display:grid}
+  .bk-main>.bk-step{grid-area:1/1;display:block;visibility:hidden}
+  .bk-main>.bk-step.cur{visibility:visible}
+}
+@media (max-width:760px){
+  .bk-navrow{position:fixed;left:0;right:0;bottom:0;margin:0;border-top:1px solid var(--line)}
+  body.pg-light{padding-bottom:84px}
+}
