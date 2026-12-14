@@ -783,3 +783,5 @@ body.pg-light{--bg:#F4F1EC;--fg:#1A1816;--soft:#45413C;--mute:#6E6962;--line:#DD
 .lk-home:hover{opacity:1}
 .lk-home img{height:15px;width:auto}
 @media (prefers-reduced-motion:reduce){.lk:hover,.lk-soc a:hover{transform:none}}
+.lk-mail span{display:flex;flex-direction:column;gap:2px}
+.lk-mail small{font-size:12px;font-weight:400;color:var(--mute);letter-spacing:0;word-break:break-all}
