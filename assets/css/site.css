@@ -823,12 +823,6 @@ body.pg-links{min-height:100vh;background:linear-gradient(180deg,#5F5454 0%,#4F4
 html:has(body.pg-light){background:#E8DFD2}
 body.pg-light{min-height:100vh;background:linear-gradient(180deg,#F8F5F0 0%,#F4F1EC 30%,#E8DFD2 100%)}
 .pg-light .bk-light{background:transparent;box-shadow:none}
-/* soft gradient on the dark pages: black, easing into a warm dark at the bottom */
-body:not(.pg-light):not(.pg-links){min-height:100vh;background:linear-gradient(180deg,#000 0%,#000 55%,#1B1613 100%)}
-/* Instagram photo fades into the page instead of into black (works on the gradient) */
-.ig-hero .ph::after{display:none}
-.ig-hero .ph img{-webkit-mask-image:linear-gradient(270deg,transparent 0%,rgba(0,0,0,.3) 24%,#000 60%);mask-image:linear-gradient(270deg,transparent 0%,rgba(0,0,0,.3) 24%,#000 60%)}
-@media (max-width:760px){.ig-hero .ph img{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}}
 
 /* lessons form: bigger date picker */
 .dp{position:relative}
