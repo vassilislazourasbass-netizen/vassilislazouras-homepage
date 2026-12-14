@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=dd095e99">
+<link rel="stylesheet" href="/assets/css/site.css?v=b24e4d64">
 </head>
 <body>
 
@@ -31,9 +31,10 @@
 
 <section class="wrap bk" id="booking">
   <ol class="bk-prog" aria-label="Booking steps">
-    <li data-i="0"><button type="button"><span>1</span>Type</button></li><li data-i="1"><button type="button"><span>2</span>Length</button></li><li data-i="2"><button type="button"><span>3</span>Day</button></li><li data-i="3"><button type="button"><span>4</span>Time</button></li><li data-i="4"><button type="button"><span>5</span>Details</button></li><li data-i="5"><button type="button"><span>6</span>Review</button></li>
+    <li data-i="0"><button type="button"><span>1</span>Type</button></li><li data-i="1"><button type="button"><span>2</span>Length</button></li><li data-i="2"><button type="button"><span>3</span>Day</button></li><li data-i="3"><button type="button"><span>4</span>Time</button></li><li data-i="4"><button type="button"><span>5</span>Details</button></li>
   </ol>
   <form class="bk-form" novalidate>
+   <div class="bk-left">
     <div class="bk-main">
 
       <div class="bk-step">
@@ -79,9 +80,16 @@
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         </div>
       </div>
-      <div class="bk-step bk-review">
-        <div class="bk-h"><span class="bk-n"><i>6</i></span><h2>Review and send</h2></div>
-        <div class="bk-sum" aria-live="polite">
+
+    </div>
+    <div class="bk-navrow">
+      <button type="button" class="ob bk-back">← Back</button>
+      <span class="bk-stepmsg" aria-live="polite"></span>
+      <button type="button" class="bk-next">Next →</button>
+    </div>
+   </div>
+    <aside class="bk-side">
+      <div class="bk-sum" aria-live="polite">
           <div class="kicker">YOUR LESSON</div>
           <dl>
             <div><dt>Type</dt><dd data-s="type" class="ph">Not chosen</dd></div>
@@ -95,13 +103,7 @@
           <p class="bk-msg" hidden></p>
           <p class="small bk-note">I’ll check my diary and confirm your lesson by email.</p>
         </div>
-      </div>
-    </div>
-    <div class="bk-navrow">
-      <button type="button" class="ob bk-back">← Back</button>
-      <span class="bk-stepmsg" aria-live="polite"></span>
-      <button type="button" class="bk-next">Next →</button>
-    </div>
+    </aside>
   </form>
 
 
@@ -193,7 +195,7 @@
     steps.forEach(function(st,k){st.classList.toggle('cur',k===i)});
     prog.forEach(function(li,k){li.classList.toggle('on',k===i);li.classList.toggle('done',k<far&&k!==i&&!check(k));li.querySelector('button').disabled=k>far;if(k===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
     back.style.visibility=i===0?'hidden':'visible'; next.hidden=i===steps.length-1;
-    next.textContent=i===steps.length-2?'Review →':'Next →';
+    next.textContent='Next →';
     if(scroll!==false){var y=box.getBoundingClientRect().top+window.scrollY-20; if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'})}
   }
   next.onclick=function(){var m=check(cur);if(m){smsg.textContent=m;return}show(cur+1)};
@@ -205,8 +207,7 @@
   var V='<td style="padding:12px 0;border-bottom:1px solid #222222;font-size:15px;line-height:1.55;color:#F4F1EC;vertical-align:top;">';
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    if(cur<steps.length-1){next.click();return}
-    for(var j=0;j<steps.length-1;j++){var m=check(j);if(m){show(j);smsg.textContent=m;return}}
+    for(var j=0;j<steps.length;j++){var m=check(j);if(m){show(j);smsg.textContent=m;return}}
     var ty=sel('type'), le=sel('length');
     if(q('[name=_honey]').value)return;
     msg('');

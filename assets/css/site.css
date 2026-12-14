@@ -689,3 +689,10 @@ a,.trk{transition:color .2s}
   .bk{padding-bottom:40px}
 }
 @media (prefers-reduced-motion:reduce){.bk-step.cur{animation:none}}
+
+/* booking: summary panel back on the right */
+.bk-form{grid-template-columns:minmax(0,1fr) 340px;max-width:none;gap:56px}
+.bk-side .bk-sum{position:sticky;top:24px}
+@media (max-width:1000px){.bk-form{grid-template-columns:1fr;gap:32px}.bk-side .bk-sum{position:static}}
+@media (min-width:1001px){.bk-prog{max-width:calc(100% - 396px);grid-template-columns:repeat(5,1fr)}}
+@media (max-width:1000px){.bk-prog{max-width:none;grid-template-columns:repeat(5,1fr)}}
