@@ -819,3 +819,7 @@ body.pg-links{min-height:100vh;background:linear-gradient(180deg,#5F5454 0%,#4F4
 @media (max-width:760px){.bk-light .bk-cal{padding:18px 14px}.bk-month{font-size:22px}.bk-days{gap:4px}.bk-day{height:46px;font-size:16px}}
 .bk-day{width:60px;justify-self:center}
 @media (max-width:760px){.bk-day{width:44px;height:44px}}
+/* booking: soft warm fade */
+html:has(body.pg-light){background:#E8DFD2}
+body.pg-light{min-height:100vh;background:linear-gradient(180deg,#F8F5F0 0%,#F4F1EC 30%,#E8DFD2 100%)}
+.pg-light .bk-light{background:transparent;box-shadow:none}
