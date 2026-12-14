@@ -505,3 +505,6 @@ a,.trk{transition:color .2s}
 
 /* music: white vinyl record at the top right of the Discography title */
 .vinyl{display:inline-block;width:.42em;height:.42em;margin-left:.14em;vertical-align:baseline;position:relative;top:-.62em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%22.6%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%22.6%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.6%22%20fill%3D%22%23000%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+/* homepage Instagram hero (mid-page, so it needs space above) */
+.ig-hero{margin-top:104px}
+@media (max-width:760px){.ig-hero{margin-top:64px}.ig-hero h2{font-size:48px!important}}

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=96a469b3">
+<link rel="stylesheet" href="/assets/css/site.css?v=b6d3f8c2">
 </head>
 <body>
 
@@ -93,21 +93,17 @@
   <div>Alexis M — Student</div>
 </section>
 
-<section id="instagram" class="wrap">
-  <div class="thead">
-    <div>
-      <h2>Instagram</h2>
-      <p>Latest from <a href="https://www.instagram.com/vaslazbass/" target="_blank" rel="noopener" style="color:var(--acc)">@vaslazbass</a></p>
-    </div>
-    <a class="ob" href="https://www.instagram.com/vaslazbass/" target="_blank" rel="noopener"><span>Follow on Instagram</span><svg class="ico bi bi-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-  </div>
+<section id="instagram" class="phero img ig-hero"><div class="ph"><img src="/assets/img/instagram-hero.jpg" alt="Vassilis smiling with his five-string bass in the studio" style="object-position:28% 35%" loading="lazy"></div>
+  <div class="wrap" style="width:100%"><div class="txt"><h2 style="font-size:64px;line-height:1">Instagram</h2><p class="lead">Latest from <a href="https://www.instagram.com/vaslazbass/" target="_blank" rel="noopener" style="color:var(--acc)">@vaslazbass</a></p><div class="btns"><a class="ob" href="https://www.instagram.com/vaslazbass/" target="_blank" rel="noopener"><span>Follow on Instagram</span><svg class="ico bi bi-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></div>
+</section>
+<section class="wrap ig-feed-wrap" style="padding-top:0">
   <div id="ig-feed"></div>
   <script>
     // Show the Behold grid only when the feed belongs to @vaslazbass
     (() => {
       fetch("https://feeds.behold.so/WmyMY8FlyViSyl9roV10").then(r => r.json()).then(d => {
         if ((d.username || "").toLowerCase() !== "vaslazbass") return;
-        document.getElementById("ig-feed").innerHTML = '<behold-widget feed-id="WmyMY8FlyViSyl9roV10"></behold-widget>';
+        document.getElementById("ig-feed").style.marginTop = '40px'; document.getElementById("ig-feed").innerHTML = '<behold-widget feed-id="WmyMY8FlyViSyl9roV10"></behold-widget>';
         if (window.__bhldScript) return; window.__bhldScript = true;
         const s = document.createElement("script"); s.type = "module"; s.src = "https://w.behold.so/widget.js"; document.head.append(s);
       }).catch(() => {});
