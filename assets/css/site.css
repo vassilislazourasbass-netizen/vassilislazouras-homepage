@@ -381,7 +381,7 @@ a,.trk{transition:color .2s}
 
 /* highlighted names (About page) */
 .hl{color:var(--acc)}
-.card-ico{width:44px;height:40px;color:#5E5A54;margin-bottom:8px}
+.card-ico{width:44px;height:40px;color:var(--fg);margin-bottom:8px}
 .steps.three .step-ico{width:44px;height:40px;object-fit:contain;color:var(--acc)}
 .li-icon{display:flex;align-items:center;gap:18px}
 .li-img{width:44px;height:44px;flex:0 0 44px}
