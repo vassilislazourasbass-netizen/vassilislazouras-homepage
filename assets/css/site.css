@@ -853,3 +853,8 @@ body.pg-light{min-height:100vh;background:linear-gradient(180deg,#F8F5F0 0%,#F4F
 .form .dp-pop .dp-day.on,.form .dp-pop .dp-day.on:hover{background:var(--acc);border-color:var(--acc);color:#000;font-weight:600}
 .form .dp-pop .dp-day{font-size:16px}
 @media (max-width:420px){.dp-days{gap:4px 2px}.dp-day{width:100%;max-width:40px;height:auto;aspect-ratio:1}}
+
+/* black to soft dark grey, full width, on chosen sections */
+.grad{border-image:linear-gradient(180deg,#000 0%,#1C1C1C 100%) fill 0 / / 0 100vw}
+.grad{padding-bottom:88px}
+@media (max-width:760px){.grad{padding-bottom:64px}}
