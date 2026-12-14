@@ -659,3 +659,33 @@ a,.trk{transition:color .2s}
   .bk{padding-bottom:110px}
 }
 .bk-addr[hidden]{display:none!important}
+/* booking: one step per screen */
+.bk-form{grid-template-columns:1fr;max-width:760px;gap:0}
+.bk-step{display:none;border-bottom:0!important;padding:0!important;margin:0!important}
+.bk-step.cur{display:block;animation:bkIn .35s ease}
+@keyframes bkIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.bk-review .bk-sum{position:static;max-width:460px}
+.bk-prog{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:760px}
+.bk-prog li{border-top:3px solid #2c2a27;transition:border-color .25s}
+.bk-prog li.done{border-color:#8a3e3c}
+.bk-prog li.on{border-color:var(--acc)}
+.bk-prog button{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:10px 0 0;color:var(--mute);font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:left}
+.bk-prog button:disabled{cursor:default;color:#4a4642}
+.bk-prog li.on button{color:var(--fg)}
+.bk-prog span{font-family:var(--serif);font-size:15px;letter-spacing:0}
+.bk-navrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.bk-back{background:none;color:var(--fg);cursor:pointer;font-family:inherit}
+.bk-next{border:0;background:var(--acc);color:#000;font-weight:600;font-size:15px;padding:14px 28px;cursor:pointer;font-family:inherit}
+.bk-next:hover{background:#ff7b70}
+.bk-next[hidden]{display:none}
+.bk-stepmsg{flex:1;text-align:center;color:var(--acc);font-size:14px}
+.bk-prog[hidden]{display:none}
+@media (max-width:760px){
+  .bk-prog{margin-bottom:32px;gap:4px}
+  .bk-prog button{font-size:0;justify-content:center;padding-top:8px}
+  .bk-prog span{font-size:14px}
+  .bk-navrow{position:sticky;bottom:0;background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin:32px -20px 0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));z-index:30}
+  .bk-stepmsg{font-size:13px}
+  .bk{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){.bk-step.cur{animation:none}}

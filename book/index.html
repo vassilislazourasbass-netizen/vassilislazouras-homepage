@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=61444346">
+<link rel="stylesheet" href="/assets/css/site.css?v=dd095e99">
 </head>
 <body>
 
@@ -30,6 +30,9 @@
 </section>
 
 <section class="wrap bk" id="booking">
+  <ol class="bk-prog" aria-label="Booking steps">
+    <li data-i="0"><button type="button"><span>1</span>Type</button></li><li data-i="1"><button type="button"><span>2</span>Length</button></li><li data-i="2"><button type="button"><span>3</span>Day</button></li><li data-i="3"><button type="button"><span>4</span>Time</button></li><li data-i="4"><button type="button"><span>5</span>Details</button></li><li data-i="5"><button type="button"><span>6</span>Review</button></li>
+  </ol>
   <form class="bk-form" novalidate>
     <div class="bk-main">
 
@@ -76,25 +79,31 @@
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         </div>
       </div>
+      <div class="bk-step bk-review">
+        <div class="bk-h"><span class="bk-n"><i>6</i></span><h2>Review and send</h2></div>
+        <div class="bk-sum" aria-live="polite">
+          <div class="kicker">YOUR LESSON</div>
+          <dl>
+            <div><dt>Type</dt><dd data-s="type" class="ph">Not chosen</dd></div>
+            <div><dt>Length</dt><dd data-s="length">1 hour</dd></div>
+            <div><dt>Day</dt><dd data-s="day" class="ph">Not chosen</dd></div>
+            <div><dt>Time</dt><dd data-s="time" class="ph">Not chosen</dd></div>
+            <div><dt>Repeats</dt><dd data-s="weekly">One-off</dd></div>
+          </dl>
+          <div class="bk-total"><span>Price</span><b data-s="price">£—</b></div>
+          <button type="submit" class="bk-send">Send request</button>
+          <p class="bk-msg" hidden></p>
+          <p class="small bk-note">I’ll check my diary and confirm your lesson by email.</p>
+        </div>
+      </div>
     </div>
-
-    <aside class="bk-sum" aria-live="polite">
-      <div class="kicker">YOUR LESSON</div>
-      <dl>
-        <div><dt>Type</dt><dd data-s="type" class="ph">Not chosen</dd></div>
-        <div><dt>Length</dt><dd data-s="length">1 hour</dd></div>
-        <div><dt>Day</dt><dd data-s="day" class="ph">Not chosen</dd></div>
-        <div><dt>Time</dt><dd data-s="time" class="ph">Not chosen</dd></div>
-        <div><dt>Repeats</dt><dd data-s="weekly">One-off</dd></div>
-      </dl>
-      <div class="bk-total"><span>Price</span><b data-s="price">£—</b></div>
-      <button type="submit" class="bk-send">Send request</button>
-      <p class="bk-msg" hidden></p>
-      <p class="small bk-note">I’ll check my diary and confirm your lesson by email.</p>
-    </aside>
+    <div class="bk-navrow">
+      <button type="button" class="ob bk-back">← Back</button>
+      <span class="bk-stepmsg" aria-live="polite"></span>
+      <button type="button" class="bk-next">Next →</button>
+    </div>
   </form>
 
-  <div class="bk-bar" aria-hidden="true"><div><b data-b="price">£—</b><span data-b="when">Choose a day and time</span></div><button type="button" class="bk-bar-go">Review</button></div>
 
   <div class="bk-done" hidden>
     <div class="bk-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg></div>
@@ -164,28 +173,41 @@
     var price=ty?'£'+(two?ty.dataset.p2:ty.dataset.p1):'£—'; S('price',price);
     var home=ty&&ty.value==='At your home', ad=q('.bk-addr'); ad.hidden=!home; ad.querySelector('input').required=!!home;
     var st=qa('.bk-step'); [!!ty,!!(ty&&le),!!picked,!!time,filled()].forEach(function(d,i){st[i].classList.toggle('done',d)});
-    var bar=document.querySelector('.bk-bar');
-    bar.querySelector('[data-b=price]').textContent=price;
-    bar.querySelector('[data-b=when]').textContent=picked?(sfmt(picked)+(time?' · '+time:' · choose a time')):'Choose a day and time';
   }
   function msg(t){var m=q('.bk-msg');m.textContent=t;m.hidden=!t}
   qa('input,textarea').forEach(function(i){i.addEventListener('change',upd);i.addEventListener('input',function(){i.classList.remove('bad');msg('');upd()})});
   cal(); upd();
-  var bar=document.querySelector('.bk-bar'), sum=q('.bk-sum');
-  bar.querySelector('.bk-bar-go').onclick=function(){sum.scrollIntoView({behavior:'smooth',block:'center'})};
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle('hide',e.isIntersecting)})}).observe(sum)}
+  // one step per screen
+  var steps=qa('.bk-step'), prog=[].slice.call(document.querySelectorAll('.bk-prog li')), cur=0, far=0, box=document.getElementById('booking');
+  var back=q('.bk-back'), next=q('.bk-next'), smsg=q('.bk-stepmsg');
+  function check(i){
+    if(i===0&&!sel('type'))return 'Choose the type of lesson.';
+    if(i===2&&!picked)return 'Choose a day.';
+    if(i===3&&!time)return 'Choose a time.';
+    if(i===4){var bad=null;qa('.bk-fields [required]').forEach(function(el){var ok=el.value.trim()!=='';if(ok&&el.type==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());el.classList.toggle('bad',!ok);if(!ok&&!bad)bad=el});
+      if(bad){bad.focus();return bad.name==='Email'?'Check your email address.':'Fill in your '+bad.name.toLowerCase()+'.'}}
+    return '';
+  }
+  function show(i,scroll){
+    cur=i; far=Math.max(far,i); smsg.textContent='';
+    steps.forEach(function(st,k){st.classList.toggle('cur',k===i)});
+    prog.forEach(function(li,k){li.classList.toggle('on',k===i);li.classList.toggle('done',k<far&&k!==i&&!check(k));li.querySelector('button').disabled=k>far;if(k===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+    back.style.visibility=i===0?'hidden':'visible'; next.hidden=i===steps.length-1;
+    next.textContent=i===steps.length-2?'Review →':'Next →';
+    if(scroll!==false){var y=box.getBoundingClientRect().top+window.scrollY-20; if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'})}
+  }
+  next.onclick=function(){var m=check(cur);if(m){smsg.textContent=m;return}show(cur+1)};
+  back.onclick=function(){if(cur>0)show(cur-1)};
+  prog.forEach(function(li,k){li.querySelector('button').onclick=function(){if(k>far)return;for(var j=0;j<k;j++){var m=check(j);if(m){show(j);smsg.textContent=m;return}}show(k)}});
+  show(0,false);
   var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>')};
   var K='<td style="padding:12px 12px 12px 0;border-bottom:1px solid #222222;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#A8A39B;width:34%;vertical-align:top;">';
   var V='<td style="padding:12px 0;border-bottom:1px solid #222222;font-size:15px;line-height:1.55;color:#F4F1EC;vertical-align:top;">';
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    if(cur<steps.length-1){next.click();return}
+    for(var j=0;j<steps.length-1;j++){var m=check(j);if(m){show(j);smsg.textContent=m;return}}
     var ty=sel('type'), le=sel('length');
-    if(!ty){msg('Choose the type of lesson.');qa('.bk-step')[0].scrollIntoView({behavior:'smooth',block:'center'});return}
-    if(!picked){msg('Choose a day on the calendar.');q('.bk-cal').scrollIntoView({behavior:'smooth',block:'center'});return}
-    if(!time){msg('Choose a time.');tb.scrollIntoView({behavior:'smooth',block:'center'});return}
-    var bad=null;
-    qa('.bk-fields [required]').forEach(function(el){var ok=el.value.trim()!=='';if(ok&&el.type==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());el.classList.toggle('bad',!ok);if(!ok&&!bad)bad=el});
-    if(bad){msg(bad.name==='Email'?'Check your email address.':'Fill in your '+bad.name.toLowerCase()+'.');bad.focus();return}
     if(q('[name=_honey]').value)return;
     msg('');
     var weekly=q('[name=weekly]').checked, two=le.value==='2 hours', price='£'+(two?ty.dataset.p2:ty.dataset.p1);
@@ -205,7 +227,7 @@
       .then(function(r){if(!r.ok)throw new Error('failed')})
       .then(function(){
         var d=document.querySelector('.bk-done'); d.querySelector('.bk-done-sum').textContent=ty.value+' · '+le.value+' · '+fmt(picked)+' at '+time+(weekly?' · weekly':'');
-        f.hidden=true; bar.classList.add('hide'); d.hidden=false; d.scrollIntoView({behavior:'smooth',block:'center'});
+        f.hidden=true; document.querySelector('.bk-prog').hidden=true; d.hidden=false; d.scrollIntoView({behavior:'smooth',block:'center'});
       })
       .catch(function(){
         var lines=Object.keys(data).map(function(k){return k+': '+data[k]});
@@ -214,7 +236,7 @@
       })
       .finally(function(){clearTimeout(tmo);btn.disabled=false;btn.textContent='Send request'});
   });
-  document.querySelector('.bk-again').onclick=function(){f.reset();picked=null;time=null;qa('.bk-time').forEach(function(x){x.classList.remove('on')});cal();upd();document.querySelector('.bk-done').hidden=true;f.hidden=false;bar.classList.remove('hide');f.scrollIntoView({behavior:'smooth'})};
+  document.querySelector('.bk-again').onclick=function(){f.reset();picked=null;time=null;qa('.bk-time').forEach(function(x){x.classList.remove('on')});cal();upd();document.querySelector('.bk-done').hidden=true;f.hidden=false;document.querySelector('.bk-prog').hidden=false;far=0;show(0)};
 })();
 </script>
 </body>
