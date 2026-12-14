@@ -806,3 +806,16 @@ body.pg-links{min-height:100vh;background:linear-gradient(180deg,#5F5454 0%,#4F4
 .kit.tri.pair{display:flex;flex-wrap:wrap;justify-content:center}
 .kit.tri.pair>figure{flex:0 0 calc((100% - 40px)/3)}
 @media (max-width:760px){.kit.tri.pair>figure{flex-basis:100%}}
+/* booking: bigger calendar */
+.bk-cal{max-width:none}
+.bk-light .bk-cal{padding:26px 28px}
+.bk-cal-top{margin-bottom:18px}
+.bk-month{font-size:26px}
+.bk-nav{width:44px;height:44px;font-size:24px}
+.bk-dow span{font-size:12px;padding:4px 0 10px}
+.bk-days{gap:6px}
+.bk-day{aspect-ratio:auto;height:60px;font-size:17px}
+.bk-light .bk-day{border-radius:999px}
+@media (max-width:760px){.bk-light .bk-cal{padding:18px 14px}.bk-month{font-size:22px}.bk-days{gap:4px}.bk-day{height:46px;font-size:16px}}
+.bk-day{width:60px;justify-self:center}
+@media (max-width:760px){.bk-day{width:44px;height:44px}}
