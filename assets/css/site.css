@@ -526,3 +526,7 @@ a,.trk{transition:color .2s}
 
 /* media: camera icon in coral */
 .hico.hico-c{color:var(--acc)}
+
+/* recording title: dot after "recorded" on desktop, after "remotely" on phones */
+.rec.rec-m{display:none}
+@media (max-width:760px){.rec.rec-d{display:none}.rec.rec-m{display:inline-block}}
