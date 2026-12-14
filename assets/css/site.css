@@ -554,3 +554,6 @@ a,.trk{transition:color .2s}
 
 /* recording: booking form centred against the photo column */
 @media (min-width:761px){#book .cols2>form{align-self:center}}
+/* home cards: buttons line up at the bottom */
+.duo article>.ob{margin-top:auto}
+.duo article>p{margin-bottom:8px}
