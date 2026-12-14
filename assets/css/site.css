@@ -530,3 +530,24 @@ a,.trk{transition:color .2s}
 /* recording title: dot after "recorded" on desktop, after "remotely" on phones */
 .rec.rec-m{display:none}
 @media (max-width:760px){.rec.rec-d{display:none}.rec.rec-m{display:inline-block}}
+
+/* hidden music apps page */
+.app{padding-top:72px;padding-bottom:24px;border-top:1px solid var(--line)}
+.app:first-of-type{border-top:0}
+.app-head{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.app-head h2{margin:0}
+.app-ico{width:88px;height:88px;flex:0 0 88px;border-radius:20px}
+.app-ico-ph{display:flex;align-items:center;justify-content:center;background:#1a1918;border:1px solid var(--line);color:var(--acc)}
+.app-ico-ph svg{width:48px;height:48px}
+.app-meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.app-desc{max-width:720px;color:var(--mute);margin:0 0 18px}
+.app-feat{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px}
+.app-feat li{font-size:13px;border:1px solid var(--line);padding:6px 12px;color:var(--fg)}
+.gal.app-shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 28px}
+.gal.app-shots img{aspect-ratio:16/10}
+.app-links{display:flex;align-items:center;flex-wrap:wrap;gap:14px 28px}
+.ob.soon{cursor:default;color:var(--mute)}
+.ob.soon:hover{border-color:#5E5952}
+.app-mail{font-size:14px;color:var(--mute)}
+.app-mail:hover{color:var(--acc)}
+@media (max-width:760px){.app{padding-top:56px}.app-ico{width:68px;height:68px;flex-basis:68px;border-radius:16px}.app-ico-ph svg{width:38px;height:38px}.gal.app-shots{grid-template-columns:1fr}}
