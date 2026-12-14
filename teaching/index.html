@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=c48918a3">
+<link rel="stylesheet" href="/assets/css/site.css?v=b4782af2">
 </head>
 <body>
 
@@ -68,7 +68,7 @@
   <div class="book-c">
     <div class="book-h"><h2>Book your first lesson</h2><p class="small" style="margin-top:12px">Tell me a bit about what you’d like and when, and I’ll get back to you.</p></div>
     <form class="form" data-mail="info@vassilislazourasmusic.com" data-subject="Lesson booking" novalidate>
-<label>First Name *<input type="text" name="First Name" required placeholder=""></label><label>Last Name *<input type="text" name="Last Name" required placeholder=""></label><label>Email *<input type="email" name="Email" required placeholder=""></label><label>Phone<input type="tel" name="Phone" placeholder=""></label><label>Type of Lesson *<select name="Type of Lesson" required><option value="">Choose…</option><option>Online</option><option>Tutor’s Location</option><option>Student’s Location</option></select></label><label>Lesson Frequency<select name="Lesson Frequency"><option value="">Choose…</option><option>Weekly</option><option>Fortnightly</option><option>Other</option></select></label><label>Preferred date<input type="date" name="Preferred date" placeholder=""></label><label>Preferred time<select name="Preferred time"><option value="">Choose…</option><option>Morning</option><option>Noon</option><option>Afternoon</option><option>Evening</option><option>No Preference</option></select></label><label class="full">How did you hear about me?<select name="How did you hear about me?"><option value="">Choose…</option><option>Search engine (Google, Bing, etc.)</option><option>Google Maps</option><option>Social Media</option><option>YouTube</option><option>Recommendation from a friend</option><option>Other</option></select></label><label class="full">Message<textarea name="Message" placeholder=""></textarea></label>
+<label>First Name *<input type="text" name="First Name" required placeholder=""></label><label>Last Name *<input type="text" name="Last Name" required placeholder=""></label><label>Email *<input type="email" name="Email" required placeholder=""></label><label>Phone<input type="tel" name="Phone" placeholder=""></label><label>Type of Lesson *<select name="Type of Lesson" required><option value="">Choose…</option><option>Online</option><option>Tutor’s Location</option><option>Student’s Location</option></select></label><label>Lesson Frequency<select name="Lesson Frequency"><option value="">Choose…</option><option>Weekly</option><option>Fortnightly</option><option>Other</option></select></label><label class="dp">Preferred date<span class="dp-field"><input type="text" name="Preferred date" class="dp-in" readonly placeholder="Choose a date" autocomplete="off" aria-haspopup="dialog"><svg class="dp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></label><label>Preferred time<select name="Preferred time"><option value="">Choose…</option><option>Morning</option><option>Noon</option><option>Afternoon</option><option>Evening</option><option>No Preference</option></select></label><label class="full">How did you hear about me?<select name="How did you hear about me?"><option value="">Choose…</option><option>Search engine (Google, Bing, etc.)</option><option>Google Maps</option><option>Social Media</option><option>YouTube</option><option>Recommendation from a friend</option><option>Other</option></select></label><label class="full">Message<textarea name="Message" placeholder=""></textarea></label>
 <button type="submit"><span>Send booking request</span><svg class="ico bi bi-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
 <p class="note full"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">You can also email <a href="mailto:info@vassilislazourasmusic.com">info@vassilislazourasmusic.com</a>. <span class="sent" hidden>— Thanks, your message has been sent. I’ll get back to you soon.</span><span class="err" hidden>— Couldn’t send it from here, so your email app has opened with your details instead.</span></p>
 </form>
@@ -81,6 +81,46 @@
   <a href="/contact/">CONTACT</a> &nbsp;·&nbsp; © 2026 Vassilis Lazouras
 </footer>
 
+<script>
+(function(){
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  document.querySelectorAll('.dp').forEach(function(lab){
+    var inp=lab.querySelector('.dp-in'), pop=document.createElement('div'), sel=null;
+    var t=new Date(); t.setHours(0,0,0,0);
+    var view=new Date(t.getFullYear(),t.getMonth(),1);
+    pop.className='dp-pop'; pop.hidden=true; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Choose a date');
+    pop.innerHTML='<div class="dp-top"><button type="button" class="dp-nav" data-d="-1" aria-label="Previous month">‹</button><div class="dp-month"></div><button type="button" class="dp-nav" data-d="1" aria-label="Next month">›</button></div><div class="dp-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="dp-days"></div>';
+    lab.appendChild(pop);
+    var days=pop.querySelector('.dp-days'), prev=pop.querySelector('[data-d="-1"]');
+    function draw(){
+      pop.querySelector('.dp-month').textContent=MN[view.getMonth()]+' '+view.getFullYear();
+      prev.disabled=view.getFullYear()===t.getFullYear()&&view.getMonth()===t.getMonth();
+      days.innerHTML='';
+      var lead=(view.getDay()+6)%7, n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+      for(var i=0;i<lead;i++)days.appendChild(document.createElement('span'));
+      for(var d=1;d<=n;d++){
+        var dt=new Date(view.getFullYear(),view.getMonth(),d), b=document.createElement('button');
+        b.type='button'; b.className='dp-day'; b.textContent=d; b.disabled=dt<t;
+        if(+dt===+t)b.classList.add('today');
+        if(sel&&+dt===+sel)b.classList.add('on');
+        b.setAttribute('aria-label',DN[dt.getDay()]+' '+d+' '+MN[dt.getMonth()]+' '+dt.getFullYear());
+        (function(dt){b.addEventListener('click',function(e){e.preventDefault();sel=dt;inp.value=DN[dt.getDay()]+' '+dt.getDate()+' '+MN[dt.getMonth()]+' '+dt.getFullYear();close();inp.focus()})})(dt);
+        days.appendChild(b);
+      }
+    }
+    function open(){ if(sel)view=new Date(sel.getFullYear(),sel.getMonth(),1); draw(); pop.hidden=false; lab.classList.add('open') }
+    function close(){ pop.hidden=true; lab.classList.remove('open') }
+    pop.querySelectorAll('.dp-nav').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();view=new Date(view.getFullYear(),view.getMonth()+(+b.dataset.d),1);draw()})});
+    pop.addEventListener('click',function(e){e.preventDefault()});
+    inp.addEventListener('click',function(){pop.hidden?open():close()});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();open()}else if(e.key==='Escape')close()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){close();inp.focus()}});
+    document.addEventListener('click',function(e){if(!lab.contains(e.target))close()});
+    var f=inp.form; if(f)f.addEventListener('reset',function(){sel=null;close()});
+  });
+})();
+</script>
 <script src="/assets/js/site.js?v=d46b36a8"></script>
 </body>
 </html>
