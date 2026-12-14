@@ -499,3 +499,5 @@ a,.trk{transition:color .2s}
 .steps.three .step-ico{color:#8C9BE1}
 /* small teal icon at the top right of a heading */
 .hico{display:inline-block;width:.42em;height:.42em;margin-left:.12em;vertical-align:.4em;color:#FFEC00}
+/* lessons hero: taller */
+@media (min-width:761px){.phero.img.tall{min-height:640px}}
