@@ -93,6 +93,28 @@
   <div>Alexis M — Student</div>
 </section>
 
+<section id="instagram" class="wrap">
+  <div class="thead">
+    <div>
+      <h2>Instagram</h2>
+      <p>Latest from <a href="https://www.instagram.com/vaslazbass/" target="_blank" rel="noopener" style="color:var(--acc)">@vaslazbass</a></p>
+    </div>
+    <a class="ob" href="https://www.instagram.com/vaslazbass/" target="_blank" rel="noopener"><span>Follow on Instagram</span><svg class="ico bi bi-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+  <div id="ig-feed"></div>
+  <script>
+    // Show the Behold grid only when the feed belongs to @vaslazbass
+    (() => {
+      fetch("https://feeds.behold.so/WmyMY8FlyViSyl9roV10").then(r => r.json()).then(d => {
+        if ((d.username || "").toLowerCase() !== "vaslazbass") return;
+        document.getElementById("ig-feed").innerHTML = '<behold-widget feed-id="WmyMY8FlyViSyl9roV10"></behold-widget>';
+        if (window.__bhldScript) return; window.__bhldScript = true;
+        const s = document.createElement("script"); s.type = "module"; s.src = "https://w.behold.so/widget.js"; document.head.append(s);
+      }).catch(() => {});
+    })();
+  </script>
+</section>
+
 <section id="contact" class="contact wrap">
   <h2>Get in touch</h2>
   <p>For lessons, recording sessions and live work.</p>
