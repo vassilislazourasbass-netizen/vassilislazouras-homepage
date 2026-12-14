@@ -785,3 +785,12 @@ body.pg-light{--bg:#F4F1EC;--fg:#1A1816;--soft:#45413C;--mute:#6E6962;--line:#DD
 @media (prefers-reduced-motion:reduce){.lk:hover,.lk-soc a:hover{transform:none}}
 .lk-mail span{display:flex;flex-direction:column;gap:2px}
 .lk-mail small{font-size:12px;font-weight:400;color:var(--mute);letter-spacing:0;word-break:break-all}
+
+/* links page: Linktree-style gradient background */
+html:has(body.pg-links){background:#221C17}
+body.pg-links{min-height:100vh;background:linear-gradient(180deg,#5F5454 0%,#4F4544 35%,#2F2724 75%,#221C17 100%) fixed}
+.pg-links .lk{background:rgba(0,0,0,.18);border-color:rgba(244,241,236,.22)}
+.pg-links .lk-main{background:var(--acc);border-color:var(--acc)}
+.pg-links .lk-soc a{border-color:rgba(244,241,236,.22)}
+.pg-links .lk-go,.pg-links .lk-mail small{color:#CFCAC2}
+.pg-links .lk-main .lk-go{color:#000}
