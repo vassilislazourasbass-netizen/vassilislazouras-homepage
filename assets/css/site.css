@@ -858,3 +858,6 @@ body.pg-light{min-height:100vh;background:linear-gradient(180deg,#F8F5F0 0%,#F4F
 .grad{border-image:linear-gradient(180deg,#000 0%,#1C1C1C 100%) fill 0 / / 0 100vw}
 .grad{padding-bottom:88px}
 @media (max-width:760px){.grad{padding-bottom:64px}}
+
+/* recording: booking photo runs straight into the footer (computer) */
+@media (min-width:761px){.rec-book{padding-bottom:0!important}main:has(.rec-book)+footer{border-top:0}}
