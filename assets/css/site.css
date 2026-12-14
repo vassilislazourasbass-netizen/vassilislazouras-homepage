@@ -501,3 +501,4 @@ a,.trk{transition:color .2s}
 .hico{display:inline-block;width:.42em;height:.42em;margin-left:.12em;vertical-align:.4em;color:#FFEC00}
 /* lessons hero: taller */
 @media (min-width:761px){.phero.img.tall{min-height:640px}}
+.ico-headstock{display:block;background:currentColor;-webkit-mask:url(/assets/img/icons/headstock.png) left center/contain no-repeat;mask:url(/assets/img/icons/headstock.png) left center/contain no-repeat}
