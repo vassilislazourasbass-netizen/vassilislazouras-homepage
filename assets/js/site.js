@@ -27,7 +27,8 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
   }
 
-  // forms: send straight to the inbox via FormSubmit (falls back to the email app if that fails)
+  // forms: send straight to the inbox via Web3Forms (falls back to the email app if that fails)
+  var W3KEY='374d1600-84d4-44c2-84ce-7f955d493aa9';
   document.querySelectorAll('form[data-mail]').forEach(function(f){
     var busy=false;
     f.addEventListener('submit',function(e){
@@ -50,15 +51,15 @@
       });
       var subj=f.getAttribute('data-subject')||'Website enquiry';
       var s=f.querySelector('[name="Subject"]'); if(s&&s.value.trim())subj=subj+': '+s.value.trim();
-      data._subject=subj; data._template='table'; data._captcha='false';
-      var em=f.querySelector('input[type="email"]'); if(em&&em.value.trim())data._replyto=em.value.trim();
+      data.access_key=W3KEY; data.subject=subj; data.from_name='vassilislazourasmusic.com';
+      var em=f.querySelector('input[type="email"]'); if(em&&em.value.trim())data.replyto=em.value.trim();
       var btn=f.querySelector('button[type="submit"],button:not([type])'), label=btn?btn.innerHTML:'';
       var sent=f.querySelector('.sent'), err=f.querySelector('.err');
       busy=true; if(btn){btn.disabled=true;btn.querySelector('span')&&(btn.querySelector('span').textContent='Sending…')}
-      if(err)err.hidden=true;
+      if(err)err.hidden=true; if(sent)sent.hidden=true;
       var ctl=window.AbortController?new AbortController():null, tmo=setTimeout(function(){ctl&&ctl.abort()},15000);
-      fetch('https://formsubmit.co/ajax/'+f.getAttribute('data-mail'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
-        .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'failed');return j})})
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||j.success!==true)throw new Error(j.message||'failed');return j})})
         .then(function(){f.reset();if(sent)sent.hidden=false;if(btn)btn.innerHTML=label;})
         .catch(function(){
           if(btn)btn.innerHTML=label;
