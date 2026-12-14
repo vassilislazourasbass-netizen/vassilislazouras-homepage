@@ -27,27 +27,43 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
   }
 
-  // forms: open the visitor's email app with the filled-in details
+  // forms: send straight to the inbox via FormSubmit (falls back to the email app if that fails)
   document.querySelectorAll('form[data-mail]').forEach(function(f){
+    var busy=false;
     f.addEventListener('submit',function(e){
       e.preventDefault();
+      if(busy)return;
       var bad=null;
       f.querySelectorAll('[required]').forEach(function(el){
         var ok=el.type==='radio'?!!f.querySelector('input[name="'+el.name+'"]:checked'):el.value.trim()!=='';
         el.classList.toggle('bad',!ok); if(!ok&&!bad)bad=el;
       });
       if(bad){bad.focus();return}
-      var lines=[],seen={};
+      var hp=f.querySelector('[name="_honey"]'); if(hp&&hp.value)return;
+      var data={},lines=[],seen={};
       f.querySelectorAll('input,select,textarea').forEach(function(el){
-        if(!el.name||seen[el.name])return;
+        if(!el.name||el.name.charAt(0)==='_'||seen[el.name])return;
         var v=el.type==='radio'?((f.querySelector('input[name="'+el.name+'"]:checked')||{}).value||''):el.value.trim();
         if(el.type==='radio')seen[el.name]=1;
-        if(v)lines.push(el.name+': '+v);
+        if(v){data[el.name]=v;lines.push(el.name+': '+v)}
       });
       var subj=f.getAttribute('data-subject')||'Website enquiry';
-      var s=f.querySelector('[name="Subject"]'); if(s&&s.value.trim())subj=s.value.trim();
-      location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
-      var n=f.querySelector('.sent'); if(n)n.hidden=false;
+      var s=f.querySelector('[name="Subject"]'); if(s&&s.value.trim())subj=subj+': '+s.value.trim();
+      data._subject=subj; data._template='table'; data._captcha='false';
+      var em=f.querySelector('input[type="email"]'); if(em&&em.value.trim())data._replyto=em.value.trim();
+      var btn=f.querySelector('button[type="submit"],button:not([type])'), label=btn?btn.innerHTML:'';
+      var sent=f.querySelector('.sent'), err=f.querySelector('.err');
+      busy=true; if(btn){btn.disabled=true;btn.querySelector('span')&&(btn.querySelector('span').textContent='Sending…')}
+      if(err)err.hidden=true;
+      fetch('https://formsubmit.co/ajax/'+f.getAttribute('data-mail'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'failed');return j})})
+        .then(function(){f.reset();if(sent)sent.hidden=false;if(btn)btn.innerHTML=label;})
+        .catch(function(){
+          if(btn)btn.innerHTML=label;
+          if(err){err.hidden=false}
+          location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+        })
+        .finally(function(){busy=false;if(btn)btn.disabled=false});
     });
     f.querySelectorAll('[required]').forEach(function(el){el.addEventListener('input',function(){el.classList.remove('bad')})});
   });
