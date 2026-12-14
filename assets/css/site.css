@@ -508,3 +508,9 @@ a,.trk{transition:color .2s}
 /* homepage Instagram hero (mid-page, so it needs space above) */
 .ig-hero{margin-top:104px}
 @media (max-width:760px){.ig-hero{margin-top:64px}.ig-hero h2{font-size:48px!important}}
+/* Instagram hero mirrored: photo on the left, text on the right (desktop) */
+@media (min-width:761px){
+  .ig-hero .ph{left:0;right:auto}
+  .ig-hero .ph::after{background:linear-gradient(270deg,#000 0%,rgba(0,0,0,.7) 24%,rgba(0,0,0,0) 60%)}
+  .ig-hero .txt{margin-left:auto;max-width:440px}
+}
