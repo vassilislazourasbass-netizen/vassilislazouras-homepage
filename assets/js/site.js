@@ -27,8 +27,11 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
   }
 
-  // forms: send straight to the inbox via Web3Forms (falls back to the email app if that fails)
-  var W3KEY='374d1600-84d4-44c2-84ce-7f955d493aa9';
+  // forms: send straight to the inbox via EmailJS, with a designed email + auto-reply (falls back to the email app if that fails)
+  var EJS={service:'service_pypa96s',template:'template_uzo4lzd',key:'Ea95IfzXdstEjs6ux'};
+  var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>')};
+  var K='<td style="padding:12px 12px 12px 0;border-bottom:1px solid #222222;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#A8A39B;width:34%;vertical-align:top;">';
+  var V='<td style="padding:12px 0;border-bottom:1px solid #222222;font-size:15px;line-height:1.55;color:#F4F1EC;vertical-align:top;">';
   document.querySelectorAll('form[data-mail]').forEach(function(f){
     var busy=false;
     f.addEventListener('submit',function(e){
@@ -51,15 +54,18 @@
       });
       var subj=f.getAttribute('data-subject')||'Website enquiry';
       var s=f.querySelector('[name="Subject"]'); if(s&&s.value.trim())subj=subj+': '+s.value.trim();
-      data.access_key=W3KEY; data.subject=subj; data.from_name='vassilislazourasmusic.com';
-      var em=f.querySelector('input[type="email"]'); if(em&&em.value.trim())data.replyto=em.value.trim();
+      var em=f.querySelector('input[type="email"]'), mail=em?em.value.trim():'';
+      var nm=data['Name']||data['Full Name']||[data['First Name'],data['Last Name']].filter(Boolean).join(' ')||mail;
+      var form=f.getAttribute('data-subject')||'Website enquiry';
+      var rows=Object.keys(data).map(function(k){return '<tr>'+K+esc(k)+'</td>'+V+esc(data[k])+'</td></tr>'}).join('');
+      var params={subject:subj,form_name:form,form_name_lower:form.toLowerCase(),name:nm,first_name:(data['First Name']||nm).split(' ')[0],reply_to:mail,fields_html:rows};
       var btn=f.querySelector('button[type="submit"],button:not([type])'), label=btn?btn.innerHTML:'';
       var sent=f.querySelector('.sent'), err=f.querySelector('.err');
       busy=true; if(btn){btn.disabled=true;btn.querySelector('span')&&(btn.querySelector('span').textContent='Sending…')}
       if(err)err.hidden=true; if(sent)sent.hidden=true;
       var ctl=window.AbortController?new AbortController():null, tmo=setTimeout(function(){ctl&&ctl.abort()},15000);
-      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
-        .then(function(r){return r.json().then(function(j){if(!r.ok||j.success!==true)throw new Error(j.message||'failed');return j})})
+      fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJS.service,template_id:EJS.template,user_id:EJS.key,template_params:params}),signal:ctl?ctl.signal:undefined})
+        .then(function(r){if(!r.ok)throw new Error('failed');return r})
         .then(function(){f.reset();if(sent)sent.hidden=false;if(btn)btn.innerHTML=label;})
         .catch(function(){
           if(btn)btn.innerHTML=label;
