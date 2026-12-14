@@ -36,6 +36,7 @@
       var bad=null;
       f.querySelectorAll('[required]').forEach(function(el){
         var ok=el.type==='radio'?!!f.querySelector('input[name="'+el.name+'"]:checked'):el.value.trim()!=='';
+        if(ok&&el.type==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
         el.classList.toggle('bad',!ok); if(!ok&&!bad)bad=el;
       });
       if(bad){bad.focus();return}
@@ -55,7 +56,8 @@
       var sent=f.querySelector('.sent'), err=f.querySelector('.err');
       busy=true; if(btn){btn.disabled=true;btn.querySelector('span')&&(btn.querySelector('span').textContent='Sending…')}
       if(err)err.hidden=true;
-      fetch('https://formsubmit.co/ajax/'+f.getAttribute('data-mail'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      var ctl=window.AbortController?new AbortController():null, tmo=setTimeout(function(){ctl&&ctl.abort()},15000);
+      fetch('https://formsubmit.co/ajax/'+f.getAttribute('data-mail'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
         .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'failed');return j})})
         .then(function(){f.reset();if(sent)sent.hidden=false;if(btn)btn.innerHTML=label;})
         .catch(function(){
@@ -63,7 +65,7 @@
           if(err){err.hidden=false}
           location.href='mailto:'+f.getAttribute('data-mail')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
         })
-        .finally(function(){busy=false;if(btn)btn.disabled=false});
+        .finally(function(){clearTimeout(tmo);busy=false;if(btn)btn.disabled=false});
     });
     f.querySelectorAll('[required]').forEach(function(el){el.addEventListener('input',function(){el.classList.remove('bad')})});
   });
