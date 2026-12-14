@@ -794,3 +794,10 @@ body.pg-links{min-height:100vh;background:linear-gradient(180deg,#5F5454 0%,#4F4
 .pg-links .lk-soc a{border-color:rgba(244,241,236,.22)}
 .pg-links .lk-go,.pg-links .lk-mail small{color:#CFCAC2}
 .pg-links .lk-main .lk-go{color:#000}
+
+/* links page: Linktree-style buttons */
+.pg-links .lk-list{gap:16px}
+.pg-links .lk{min-height:60px;padding:14px 28px;border-radius:999px;background:transparent;border:1.5px solid rgba(244,241,236,.85);font-size:17px;font-weight:400;letter-spacing:0;color:var(--fg);transition:background .2s,transform .2s}
+.pg-links .lk:hover{background:rgba(244,241,236,.08);border-color:var(--fg);color:var(--fg)}
+.pg-links .lk-mail small{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#CFCAC2}
+.pg-links .lk-mi{width:14px;height:14px;flex:0 0 14px}
